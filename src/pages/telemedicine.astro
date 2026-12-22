@@ -85,7 +85,7 @@ const faqs = [
     <h2 class="section-title">Services you can book as telemedicine</h2>
     <div class="mt-10 flex flex-wrap gap-3">
       {departments.filter((d) => d.online).map((d) => (
-        <a href={u(`/departments/${d.slug}`)} class="flex items-center gap-2 rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-brand-900 hover:border-brand-500 hover:bg-brand-50">
+        <a href={u(`/services/${d.slug}`)} class="flex items-center gap-2 rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-brand-900 hover:border-brand-500 hover:bg-brand-50">
           <Icon name={d.icon} class="h-4 w-4 text-brand-600" /> {d.name}
         </a>
       ))}

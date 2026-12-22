@@ -1,17 +1,10 @@
 ---
+// Official Medirest logo. To change it, replace /public/images/medirest-logo.png
 import { u } from '../lib/url';
-// Placeholder wordmark — replace with Medirest's official logo file when provided.
+import { images } from '../data/site';
 interface Props { light?: boolean }
 const { light = false } = Astro.props;
 ---
-<a href={u('/')} class="flex items-center gap-2.5" aria-label="Medirest Hospital — home">
-  <svg viewBox="0 0 64 64" class="h-10 w-10 shrink-0" aria-hidden="true">
-    <rect width="64" height="64" rx="16" fill={light ? '#ffffff' : '#0b5ea8'} />
-    <path d="M27 14h10v13h13v10H37v13H27V37H14V27h13z" fill={light ? '#0b5ea8' : '#ffffff'} />
-    <circle cx="50" cy="14" r="6" fill="#13b0a0" />
-  </svg>
-  <span class="leading-none">
-    <span class:list={['block font-display text-xl font-extrabold', light ? 'text-white' : 'text-brand-900']}>Medi<span class="text-accent-500">rest</span></span>
-    <span class:list={['block text-[10px] font-semibold uppercase tracking-[0.28em]', light ? 'text-brand-100' : 'text-muted']}>Hospital · Abuja</span>
-  </span>
+<a href={u('/')} class:list={['inline-flex items-center', light && 'rounded-2xl bg-white px-4 py-2.5']} aria-label="Medirest Hospital — home">
+  <img src={u(images.logo)} alt="Medirest Health Consulting Nig. Ltd." width="879" height="355" class="h-14 w-auto sm:h-16" />
 </a>

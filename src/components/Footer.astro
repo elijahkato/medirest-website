@@ -19,12 +19,12 @@ const year = new Date().getFullYear();
     </div>
 
     <div>
-      <h3 class="text-base font-bold text-white">Departments</h3>
+      <h3 class="text-base font-bold text-white">Our services</h3>
       <ul class="mt-5 space-y-2.5 text-sm">
         {departments.slice(0, 7).map((d) => (
-          <li><a href={u(`/departments/${d.slug}`)} class="hover:text-white">{d.name}</a></li>
+          <li><a href={u(`/services/${d.slug}`)} class="hover:text-white">{d.name}</a></li>
         ))}
-        <li><a href={u('/departments')} class="font-semibold text-accent-400 hover:text-white">All departments →</a></li>
+        <li><a href={u('/services')} class="font-semibold text-accent-400 hover:text-white">All services →</a></li>
       </ul>
     </div>
 

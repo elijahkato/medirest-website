@@ -6,18 +6,21 @@ import DepartmentCard from '../../components/DepartmentCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
 import { departments, site } from '../../data/site';
+import { existsSync } from 'node:fs';
 
 export function getStaticPaths() {
   return departments.map((dept) => ({ params: { slug: dept.slug }, props: { dept } }));
 }
 const { dept } = Astro.props;
 const others = departments.filter((d) => d.slug !== dept.slug).slice(0, 3);
+const hasImage = !!dept.image && existsSync(`public${dept.image}`);
 ---
 <Base title={dept.name} description={dept.short}>
   <PageHero title={dept.name} lead={dept.short} crumb={dept.name} />
 
   <section class="container-x grid gap-12 py-20 lg:grid-cols-[1.6fr_1fr]">
     <div>
+      {hasImage && <img src={u(dept.image!)} alt={dept.name} class="mb-8 aspect-[16/9] w-full rounded-3xl object-cover shadow-xl" />}
       <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-600"><Icon name={dept.icon} class="h-8 w-8" /></span>
       <p class="mt-6 text-lg leading-relaxed text-muted">{dept.body}</p>
       <!-- TODO: add detailed services list, consultants and photos per department -->
@@ -43,7 +46,7 @@ const others = departments.filter((d) => d.slug !== dept.slug).slice(0, 3);
   </section>
 
   <section class="container-x pb-10">
-    <h2 class="text-2xl font-extrabold text-brand-900">Other departments</h2>
+    <h2 class="text-2xl font-extrabold text-brand-900">Other services</h2>
     <div class="mt-8 grid gap-6 sm:grid-cols-3">{others.map((d) => <DepartmentCard dept={d} />)}</div>
   </section>
   <CtaBand />

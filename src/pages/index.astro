@@ -13,7 +13,7 @@ const highlights = [
 ];
 
 const facts = [
-  { value: '12', label: 'Clinical services' },
+  { value: '17', label: 'Services under one roof' },
   { value: 'A&E', label: 'Accident & emergency unit' },
   { value: 'Online', label: 'Video & audio consultations' },
   { value: 'Abuja', label: 'Guzape Paradise Hills' },
@@ -52,7 +52,7 @@ const facts = [
       <div class="relative mx-auto w-full max-w-md lg:max-w-none">
         <div class="overflow-hidden rounded-[2rem] border-4 border-white/15 shadow-2xl">
           {images.hero ? (
-            <img src={images.hero} alt={images.heroAlt} class="aspect-[4/3] w-full object-cover" width="1200" height="900" fetchpriority="high" />
+            <img src={u(images.hero)} alt={images.heroAlt} class="aspect-[4/3] w-full object-cover" width="1200" height="900" fetchpriority="high" />
           ) : (
             <div class="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-brand-500 to-accent-500"><Icon name="stethoscope" class="h-20 w-20 text-white/80" /></div>
           )}
@@ -103,12 +103,12 @@ const facts = [
   <section class="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
     <div class="reveal relative">
       <div class="grid grid-cols-2 gap-4">
-        {images.aboutMain ? <img src={images.aboutMain} alt="Medirest Hospital" class="aspect-[3/4] w-full rounded-3xl object-cover" loading="lazy" /> : (
+        {images.aboutMain ? <img src={u(images.aboutMain)} alt="Medirest Hospital" class="aspect-[3/4] w-full rounded-3xl object-cover" loading="lazy" /> : (
           <div class="flex aspect-[3/4] items-end rounded-3xl bg-gradient-to-br from-brand-100 to-brand-200 p-6">
             <p class="text-sm font-semibold text-brand-700">Hospital photo<br /><span class="font-normal text-brand-600/70">to be supplied</span></p>
           </div>
         )}
-        {images.aboutSecond ? <img src={images.aboutSecond} alt="The Medirest medical team" class="mt-12 aspect-[3/4] w-full rounded-3xl object-cover" loading="lazy" /> : (
+        {images.aboutSecond ? <img src={u(images.aboutSecond)} alt="The Medirest medical team" class="mt-12 aspect-[3/4] w-full rounded-3xl object-cover" loading="lazy" /> : (
           <div class="mt-12 flex aspect-[3/4] items-end rounded-3xl bg-gradient-to-br from-accent-400/30 to-accent-500/40 p-6">
             <p class="text-sm font-semibold text-accent-600">Team photo<br /><span class="font-normal text-accent-600/70">to be supplied</span></p>
           </div>
@@ -154,14 +154,14 @@ const facts = [
   <section class="container-x py-24">
     <div class="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
       <div>
-        <span class="eyebrow">Our departments</span>
+        <span class="eyebrow">Our services</span>
         <h2 class="section-title">Complete care under one roof</h2>
-        <p class="section-lead">From your first consultation to surgery and recovery, our departments work together around you.</p>
+        <p class="section-lead">From your first consultation to surgery and recovery, our specialists work together around you.</p>
       </div>
-      <a href={u('/departments')} class="btn-outline shrink-0">All departments <Icon name="arrow-right" class="h-4 w-4" /></a>
+      <a href={u('/services')} class="btn-outline shrink-0">All 17 services <Icon name="arrow-right" class="h-4 w-4" /></a>
     </div>
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {departments.slice(0, 8).map((d) => <div class="reveal"><DepartmentCard dept={d} /></div>)}
+      {departments.filter((d) => d.featured).slice(0, 8).map((d) => <div class="reveal"><DepartmentCard dept={d} /></div>)}
     </div>
   </section>
 
@@ -192,6 +192,10 @@ const facts = [
       </div>
 
       <div class="reveal grid gap-4 sm:grid-cols-2">
+        {images.telemedicine && (
+          <img src={u(images.telemedicine)} alt="A patient having a video consultation with a Medirest doctor at home" loading="lazy"
+               class="aspect-[16/9] w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/10 sm:col-span-2" />
+        )}
         {[
           ['wifi', 'Works on low data', 'Switches to audio-only if your connection drops.'],
           ['lock', 'Private & secure', 'Encrypted calls. Nothing is recorded without your consent.'],

@@ -1,24 +1,26 @@
 @import "tailwindcss";
-@import "@fontsource/poppins/300.css";
-@import "@fontsource/poppins/400.css";
-@import "@fontsource/poppins/500.css";
-@import "@fontsource/poppins/600.css";
-@import "@fontsource/poppins/700.css";
-@import "@fontsource/poppins/800.css";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow/800.css";
+@import "@fontsource/barlow/900.css";
 
 @theme {
-  --font-sans: "Poppins", system-ui, sans-serif;
-  --font-display: "Poppins", system-ui, sans-serif;
+  /* Barlow: free DIN-style typeface, closest open alternative to NIRSAL's DIN Pro */
+  --font-sans: "Barlow", Helvetica, Arial, sans-serif;
+  --font-display: "Barlow", Helvetica, Arial, sans-serif;
 
   /* Medirest brand palette — swap these once the hospital confirms its colours */
-  --color-brand-50: #eef6fd;
-  --color-brand-100: #d6e9f9;
-  --color-brand-200: #aed3f3;
-  --color-brand-500: #1a7fd4;
-  --color-brand-600: #0b5ea8;
-  --color-brand-700: #094c88;
-  --color-brand-800: #0a3d6b;
-  --color-brand-900: #0a2c4d;
+  /* Taken from the Medirest logo: cyan-blue #0b84b1 and navy #2e4372 */
+  --color-brand-50: #ecf7fb;
+  --color-brand-100: #d2edf6;
+  --color-brand-200: #a3d9ec;
+  --color-brand-500: #1a9bd1;
+  --color-brand-600: #0b84b1;
+  --color-brand-700: #0a6a90;
+  --color-brand-800: #2e4372;
+  --color-brand-900: #1d2b4f;
   --color-accent-400: #2cc9b5;
   --color-accent-500: #13b0a0;
   --color-accent-600: #0c8f83;
@@ -29,8 +31,9 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply font-sans text-ink bg-white antialiased; }
-  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  body { @apply font-sans text-[17px] font-medium text-ink bg-white antialiased; }
+  h1, h2 { @apply font-display font-black tracking-tight; }
+  h3, h4 { @apply font-display font-bold; }
   :focus-visible { outline: 3px solid var(--color-accent-500); outline-offset: 2px; }
 }
 

@@ -5,8 +5,8 @@ import DepartmentCard from '../../components/DepartmentCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { departments } from '../../data/site';
 ---
-<Base title="Departments" description="Medirest Hospital departments: outpatient, inpatient, paediatrics, obstetrics & gynaecology, fertility, surgery, laboratory, emergency and more.">
-  <PageHero title="Our departments" lead="Complete, coordinated care — and many services are also available as online consultations." crumb="Departments" />
+<Base title="Our Services" description="Medirest Hospital services: consultation, paediatrics, obstetrics & gynaecology, laboratory, surgery, dental, pharmacy, eye clinic, radiology, physiotherapy and more.">
+  <PageHero title="Our services" lead="Seventeen services under one roof — and many services are also available as online consultations." crumb="Services" />
   <section class="container-x py-20">
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {departments.map((d) => <div class="reveal"><DepartmentCard dept={d} /></div>)}
