@@ -18,12 +18,12 @@ import { site, departments } from '../data/site';
       <fieldset>
         <legend class="text-lg font-extrabold text-brand-900">1. Type of appointment</legend>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
-          <label class="group relative flex cursor-pointer gap-4 rounded-2xl border-2 border-slate-200 p-5 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+          <label class="group relative flex cursor-pointer gap-4 rounded-[var(--radius-sign)] border-2 border-slate-200 p-5 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
             <input type="radio" name="type" value="visit" class="peer sr-only" checked />
             <Icon name="hospital" class="h-7 w-7 shrink-0 text-brand-600" />
             <span><span class="block font-bold text-brand-900">Hospital visit</span><span class="text-sm text-muted">See a doctor in person at Medirest</span></span>
           </label>
-          <label class="group relative flex cursor-pointer gap-4 rounded-2xl border-2 border-slate-200 p-5 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-500/5">
+          <label class="group relative flex cursor-pointer gap-4 rounded-[var(--radius-sign)] border-2 border-slate-200 p-5 has-[:checked]:border-accent-500 has-[:checked]:bg-accent-500/5">
             <input type="radio" name="type" value="telemedicine" class="peer sr-only" />
             <Icon name="video" class="h-7 w-7 shrink-0 text-accent-600" />
             <span><span class="block font-bold text-brand-900">Online consultation</span><span class="text-sm text-muted">Secure video call · paid online</span></span>
@@ -82,7 +82,7 @@ import { site, departments } from '../data/site';
         <p class="mt-3 text-xs text-muted">Please don’t include medical details here — you’ll discuss them privately with your doctor.</p>
       </fieldset>
 
-      <div class="mt-8 space-y-3 rounded-2xl bg-slate-50 p-5 text-sm">
+      <div class="mt-8 space-y-3 rounded-[var(--radius-sign)] bg-slate-50 p-5 text-sm">
         <label class="flex gap-3"><input type="checkbox" name="consent_data" required class="mt-1 h-4 w-4 accent-brand-600" /> <span>I agree that Medirest may use these details to manage my appointment, as described in the <a href={u('/privacy')} class="font-semibold text-brand-600 underline">privacy policy</a>.</span></label>
         <label id="tele-consent" class="hidden gap-3"><input type="checkbox" name="consent_tele" class="mt-1 h-4 w-4 accent-brand-600" /> <span>I understand an online consultation has limits, is not for emergencies, and my doctor may ask me to come in for an examination.</span></label>
       </div>
@@ -90,16 +90,16 @@ import { site, departments } from '../data/site';
       <!-- Cloudflare Turnstile widget goes here in Phase B -->
 
       <button type="submit" class="btn-primary mt-8 w-full !py-4 text-base"><span id="submit-label">Request appointment</span> <Icon name="arrow-right" class="h-5 w-5" /></button>
-      <p id="form-msg" class="mt-4 hidden rounded-xl p-4 text-sm" role="status" aria-live="polite"></p>
+      <p id="form-msg" class="mt-4 hidden rounded-[var(--radius-sign)] p-4 text-sm" role="status" aria-live="polite"></p>
     </form>
 
     <aside class="space-y-6">
-      <div class="rounded-2xl bg-emergency p-7 text-white">
+      <div class="rounded-[var(--radius-sign)] bg-emergency p-7 text-white">
         <h2 class="flex items-center gap-2 text-lg font-bold"><Icon name="siren" class="h-5 w-5" /> Is this an emergency?</h2>
         <p class="mt-2 text-sm text-white/85">Don’t book online. Call us now or come straight to the hospital.</p>
         <a href={`tel:${site.emergencyPhone}`} class="mt-4 inline-flex items-center gap-2 text-xl font-extrabold"><Icon name="phone" class="h-5 w-5" /> {site.emergencyDisplay}</a>
       </div>
-      <div class="rounded-2xl bg-brand-50 p-7">
+      <div class="rounded-[var(--radius-sign)] bg-brand-50 p-7">
         <h2 class="text-lg font-bold text-brand-900">What happens next</h2>
         <ol class="mt-4 space-y-3 text-sm text-muted">
           <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">1</span> We receive your request and check availability.</li>
@@ -107,7 +107,7 @@ import { site, departments } from '../data/site';
           <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">3</span> For online consultations, you pay and receive your private call link.</li>
         </ol>
       </div>
-      <div class="rounded-2xl border border-slate-100 p-7">
+      <div class="rounded-[var(--radius-sign)] border border-slate-100 p-7">
         <h2 class="text-lg font-bold text-brand-900">Prefer to talk?</h2>
         <a href={`tel:${site.phoneMain}`} class="mt-3 flex items-center gap-2 font-semibold text-brand-600"><Icon name="phone" class="h-4 w-4" /> {site.phoneMainDisplay}</a>
         <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" class="mt-2 flex items-center gap-2 font-semibold text-[#128c4b]"><Icon name="message-circle" class="h-4 w-4" /> Chat on WhatsApp</a>
