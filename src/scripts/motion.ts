@@ -71,17 +71,24 @@ if (reduce) {
   });
 
   // ---- Groups of cards rise in one after another ----
+  // Elements rise in small staggered groups. Anything already on screen at load is
+  // revealed straight away (ScrollTrigger only fires onEnter once the page scrolls).
+  const seen = new Set<HTMLElement>();
   let queue: HTMLElement[] = [];
-  let queued = false;
-  const flush = () => {
-    gsap.to(queue, { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'expo.out', stagger: 0.09, overwrite: true });
-    queue = []; queued = false;
-  };
-  gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
-    ScrollTrigger.create({
-      trigger: el, start: 'top 92%', once: true,
-      onEnter: () => { queue.push(el); if (!queued) { queued = true; requestAnimationFrame(flush); } },
+  const enqueue = (el: HTMLElement) => {
+    if (seen.has(el)) return;
+    seen.add(el); queue.push(el);
+    if (queue.length === 1) gsap.delayedCall(0.02, () => {
+      gsap.to(queue, { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'expo.out', stagger: 0.09, overwrite: true });
+      queue = [];
     });
+  };
+  const reveals = gsap.utils.toArray<HTMLElement>('.reveal');
+  reveals.forEach((el) => {
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => enqueue(el) });
+  });
+  gsap.delayedCall(0.6, () => {
+    reveals.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.92) enqueue(el); });
   });
   window.addEventListener('load', () => ScrollTrigger.refresh());
 
