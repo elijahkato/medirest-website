@@ -6,28 +6,41 @@ export const site = {
   tagline: 'World-class care, right here at home',
   description:
     'Medirest Hospital, Abuja — quality, efficient and cost-effective healthcare with specialist consultation, maternity, paediatrics, surgery, laboratory services and online telemedicine.',
-  // TODO: confirm single official address (website and Facebook differ)
-  address: '8, Linda Chalker Crescent, Asokoro Extension, Guzape, Abuja',
-  // TODO: confirm which number is the main line and which is emergency
-  phoneMain: '+2349158214971',
-  phoneMainDisplay: '0915 821 4971',
-  phonesOther: ['+2349012566613', '+2347067022392', '+2349076190103'],
-  emergencyPhone: '+2349158214971',
-  emergencyDisplay: '0915 821 4971',
-  whatsapp: '2349158214971', // TODO: confirm WhatsApp number
+  // Current address from Google Maps (Dec 2026)
+  address: 'No. 3, E-Close, FHA Guzape Paradise Hills Estate, Abuja',
+  addressShort: 'Guzape Paradise Hills, Abuja',
+  // Main line is the number on Google Maps. TODO: confirm other numbers are still active
+  phoneMain: '+2349076190103',
+  phoneMainDisplay: '0907 619 0103',
+  phonesOther: ['+2349158214971', '+2349012566613', '+2347067022392'],
+  emergencyPhone: '+2349076190103',
+  emergencyDisplay: '0907 619 0103',
+  whatsapp: '2349076190103', // TODO: confirm WhatsApp number
   email: 'info@mediresthospital.com',
-  // TODO: confirm opening hours
+  // Google Maps lists Medirest as open 24 hours, 7 days
   hours: [
-    { days: 'Monday – Friday', time: '8:00am – 6:00pm' },
-    { days: 'Saturday', time: '9:00am – 4:00pm' },
-    { days: 'Emergency', time: 'Call the emergency line' },
+    { days: 'Monday – Sunday', time: 'Open 24 hours' },
+    { days: 'Emergency', time: '24/7' },
+    { days: 'Telemedicine', time: 'By appointment' },
   ],
   social: {
     facebook: 'https://www.facebook.com/p/Medirest-Hospital-100086197916242/',
     instagram: 'https://www.instagram.com/mediresthospitalabuja_/',
   },
-  mapQuery: 'Linda Chalker Crescent, Asokoro Extension, Abuja',
+  mapQuery: 'Medirest Hospital, FHA Guzape Paradise Hills Estate, Abuja',
   builtBy: { name: 'Katonium Concepts', url: 'https://katonium.com.ng' }, // TODO: confirm Katonium URL
+};
+
+// ===== IMAGES =====
+// Swap any photo here. Put new files in /public/images/ and use '/images/your-file.jpg'.
+// Leave a value as '' to show a styled placeholder instead.
+export const images = {
+  // AI-generated (Higgsfield). TODO: download and move into /public/images/hero.png
+  hero: 'https://d8j0ntlcm91z4.cloudfront.net/user_3ISRX6BZwMIIpcG1lkpvrypFAhp/hf_20261222_053901_3450ff74-1721-49aa-80f0-dce4152d322d.png',
+  heroAlt: 'Medirest doctor holding a video consultation',
+  aboutMain: '',   // TODO: photo of the hospital building or reception
+  aboutSecond: '', // TODO: photo of the medical team
+  telemedicine: '', // TODO: patient on a video call at home
 };
 
 export const nav = [

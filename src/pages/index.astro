@@ -1,9 +1,10 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import DepartmentCard from '../components/DepartmentCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, departments, doctors, testimonials } from '../data/site';
+import { site, departments, doctors, testimonials, images } from '../data/site';
 
 const highlights = [
   { icon: 'shield-check', title: 'Best global practices', text: 'Clinical care and consultancy guided by international standards, delivered locally.' },
@@ -15,7 +16,7 @@ const facts = [
   { value: '12', label: 'Clinical services' },
   { value: 'A&E', label: 'Accident & emergency unit' },
   { value: 'Online', label: 'Video & audio consultations' },
-  { value: 'Abuja', label: 'Asokoro Extension, Guzape' },
+  { value: 'Abuja', label: 'Guzape Paradise Hills' },
 ];
 ---
 <Base>
@@ -37,8 +38,8 @@ const facts = [
           Medirest Hospital brings specialist care, maternity, paediatrics, surgery and diagnostics together in Abuja — and now lets you see a doctor online from anywhere.
         </p>
         <div class="mt-9 flex flex-wrap gap-4">
-          <a href="/book?type=telemedicine" class="btn-accent !px-7 !py-3.5 text-base"><Icon name="video" class="h-5 w-5" /> See a Doctor Online</a>
-          <a href="/book" class="btn-ghost !px-7 !py-3.5 text-base"><Icon name="calendar-check" class="h-5 w-5" /> Book a Hospital Visit</a>
+          <a href={u('/book?type=telemedicine')} class="btn-accent !px-7 !py-3.5 text-base"><Icon name="video" class="h-5 w-5" /> See a Doctor Online</a>
+          <a href={u('/book')} class="btn-ghost !px-7 !py-3.5 text-base"><Icon name="calendar-check" class="h-5 w-5" /> Book a Hospital Visit</a>
         </div>
         <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-brand-100">
           <span class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 text-accent-400" /> Licensed doctors</span>
@@ -47,28 +48,19 @@ const facts = [
         </div>
       </div>
 
-      <!-- Telemedicine call illustration (pure HTML/CSS, no stock photo) -->
-      <div class="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
-        <div class="rounded-[2rem] border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-md">
-          <div class="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-brand-500 to-accent-500">
-            <div class="absolute inset-0 flex items-center justify-center">
-              <div class="flex h-32 w-32 items-center justify-center rounded-full bg-white/20 ring-8 ring-white/10">
-                <Icon name="stethoscope" class="h-16 w-16 text-white" />
-              </div>
-            </div>
-            <span class="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-black/25 px-3 py-1 text-xs font-semibold backdrop-blur">
-              <span class="h-2 w-2 rounded-full bg-red-400"></span> Live · 12:04
-            </span>
-            <div class="absolute right-4 top-4 flex h-20 w-28 items-center justify-center rounded-xl border-2 border-white/60 bg-brand-900/60">
-              <Icon name="user-round" class="h-9 w-9 text-white/80" />
-            </div>
-            <div class="absolute bottom-4 left-4 flex gap-2">
-              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/25"><Icon name="video" class="h-5 w-5" /></span>
-              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-emergency"><Icon name="phone" class="h-5 w-5" /></span>
-            </div>
-          </div>
+      <!-- Hero photo with floating info cards -->
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div class="overflow-hidden rounded-[2rem] border-4 border-white/15 shadow-2xl">
+          {images.hero ? (
+            <img src={images.hero} alt={images.heroAlt} class="aspect-[4/3] w-full object-cover" width="1200" height="900" fetchpriority="high" />
+          ) : (
+            <div class="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-brand-500 to-accent-500"><Icon name="stethoscope" class="h-20 w-20 text-white/80" /></div>
+          )}
         </div>
-        <div class="absolute -left-8 top-[42%] hidden rounded-2xl bg-white p-4 text-ink shadow-xl sm:block">
+        <span class="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1.5 text-xs font-semibold backdrop-blur">
+          <span class="h-2 w-2 rounded-full bg-red-400"></span> Live consultation
+        </span>
+        <div class="absolute -left-8 top-[55%] hidden rounded-2xl bg-white p-4 text-ink shadow-xl sm:block">
           <p class="text-xs font-semibold text-muted">Next available</p>
           <p class="mt-1 flex items-center gap-2 font-bold text-brand-900"><Icon name="calendar-check" class="h-4 w-4 text-accent-500" /> Today, 3:30pm</p>
         </div>
@@ -86,14 +78,14 @@ const facts = [
       <div class="reveal rounded-2xl bg-emergency p-7 text-white shadow-xl shadow-red-900/10">
         <Icon name="siren" class="h-9 w-9" />
         <h2 class="mt-4 text-xl font-bold">Emergency?</h2>
-        <p class="mt-2 text-sm text-white/85">Our accident & emergency team is ready. Call now or come straight to the hospital.</p>
+        <p class="mt-2 text-sm text-white/85">Open 24 hours, 7 days a week. Call now or come straight to the hospital.</p>
         <a href={`tel:${site.emergencyPhone}`} class="mt-5 inline-flex items-center gap-2 text-lg font-extrabold"><Icon name="phone" class="h-5 w-5" /> {site.emergencyDisplay}</a>
       </div>
       <div class="reveal rounded-2xl bg-brand-600 p-7 text-white shadow-xl shadow-brand-900/10">
         <Icon name="calendar-check" class="h-9 w-9" />
         <h2 class="mt-4 text-xl font-bold">Book an appointment</h2>
         <p class="mt-2 text-sm text-white/85">Choose a department and time for a hospital visit or an online consultation.</p>
-        <a href="/book" class="mt-5 inline-flex items-center gap-2 font-bold hover:gap-3 transition-all">Book now <Icon name="arrow-right" class="h-4 w-4" /></a>
+        <a href={u('/book')} class="mt-5 inline-flex items-center gap-2 font-bold hover:gap-3 transition-all">Book now <Icon name="arrow-right" class="h-4 w-4" /></a>
       </div>
       <div class="reveal rounded-2xl bg-white p-7 shadow-xl shadow-brand-900/10 ring-1 ring-slate-100">
         <Icon name="clock" class="h-9 w-9 text-accent-500" />
@@ -111,12 +103,16 @@ const facts = [
   <section class="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
     <div class="reveal relative">
       <div class="grid grid-cols-2 gap-4">
-        <div class="flex aspect-[3/4] items-end rounded-3xl bg-gradient-to-br from-brand-100 to-brand-200 p-6">
-          <p class="text-sm font-semibold text-brand-700">Hospital photo<br /><span class="font-normal text-brand-600/70">to be supplied</span></p>
-        </div>
-        <div class="mt-12 flex aspect-[3/4] items-end rounded-3xl bg-gradient-to-br from-accent-400/30 to-accent-500/40 p-6">
-          <p class="text-sm font-semibold text-accent-600">Team photo<br /><span class="font-normal text-accent-600/70">to be supplied</span></p>
-        </div>
+        {images.aboutMain ? <img src={images.aboutMain} alt="Medirest Hospital" class="aspect-[3/4] w-full rounded-3xl object-cover" loading="lazy" /> : (
+          <div class="flex aspect-[3/4] items-end rounded-3xl bg-gradient-to-br from-brand-100 to-brand-200 p-6">
+            <p class="text-sm font-semibold text-brand-700">Hospital photo<br /><span class="font-normal text-brand-600/70">to be supplied</span></p>
+          </div>
+        )}
+        {images.aboutSecond ? <img src={images.aboutSecond} alt="The Medirest medical team" class="mt-12 aspect-[3/4] w-full rounded-3xl object-cover" loading="lazy" /> : (
+          <div class="mt-12 flex aspect-[3/4] items-end rounded-3xl bg-gradient-to-br from-accent-400/30 to-accent-500/40 p-6">
+            <p class="text-sm font-semibold text-accent-600">Team photo<br /><span class="font-normal text-accent-600/70">to be supplied</span></p>
+          </div>
+        )}
       </div>
       <div class="absolute -bottom-6 left-1/2 w-64 -translate-x-1/2 rounded-2xl bg-brand-900 p-5 text-center text-white shadow-2xl">
         <p class="font-display text-3xl font-extrabold text-accent-400">$2bn+</p>
@@ -138,7 +134,7 @@ const facts = [
           </div>
         ))}
       </div>
-      <a href="/about" class="btn-primary mt-9">More about us <Icon name="arrow-right" class="h-4 w-4" /></a>
+      <a href={u('/about')} class="btn-primary mt-9">More about us <Icon name="arrow-right" class="h-4 w-4" /></a>
     </div>
   </section>
 
@@ -162,7 +158,7 @@ const facts = [
         <h2 class="section-title">Complete care under one roof</h2>
         <p class="section-lead">From your first consultation to surgery and recovery, our departments work together around you.</p>
       </div>
-      <a href="/departments" class="btn-outline shrink-0">All departments <Icon name="arrow-right" class="h-4 w-4" /></a>
+      <a href={u('/departments')} class="btn-outline shrink-0">All departments <Icon name="arrow-right" class="h-4 w-4" /></a>
     </div>
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {departments.slice(0, 8).map((d) => <div class="reveal"><DepartmentCard dept={d} /></div>)}
@@ -190,8 +186,8 @@ const facts = [
           ))}
         </ol>
         <div class="mt-10 flex flex-wrap gap-4">
-          <a href="/book?type=telemedicine" class="btn-accent">Book an online consultation</a>
-          <a href="/telemedicine" class="btn-ghost">How it works</a>
+          <a href={u('/book?type=telemedicine')} class="btn-accent">Book an online consultation</a>
+          <a href={u('/telemedicine')} class="btn-ghost">How it works</a>
         </div>
       </div>
 

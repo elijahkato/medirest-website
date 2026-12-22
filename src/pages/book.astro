@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -82,7 +83,7 @@ import { site, departments } from '../data/site';
       </fieldset>
 
       <div class="mt-8 space-y-3 rounded-2xl bg-slate-50 p-5 text-sm">
-        <label class="flex gap-3"><input type="checkbox" name="consent_data" required class="mt-1 h-4 w-4 accent-brand-600" /> <span>I agree that Medirest may use these details to manage my appointment, as described in the <a href="/privacy" class="font-semibold text-brand-600 underline">privacy policy</a>.</span></label>
+        <label class="flex gap-3"><input type="checkbox" name="consent_data" required class="mt-1 h-4 w-4 accent-brand-600" /> <span>I agree that Medirest may use these details to manage my appointment, as described in the <a href={u('/privacy')} class="font-semibold text-brand-600 underline">privacy policy</a>.</span></label>
         <label id="tele-consent" class="hidden gap-3"><input type="checkbox" name="consent_tele" class="mt-1 h-4 w-4 accent-brand-600" /> <span>I understand an online consultation has limits, is not for emergencies, and my doctor may ask me to come in for an examination.</span></label>
       </div>
 

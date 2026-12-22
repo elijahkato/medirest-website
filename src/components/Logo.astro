@@ -1,9 +1,10 @@
 ---
+import { u } from '../lib/url';
 // Placeholder wordmark — replace with Medirest's official logo file when provided.
 interface Props { light?: boolean }
 const { light = false } = Astro.props;
 ---
-<a href="/" class="flex items-center gap-2.5" aria-label="Medirest Hospital — home">
+<a href={u('/')} class="flex items-center gap-2.5" aria-label="Medirest Hospital — home">
   <svg viewBox="0 0 64 64" class="h-10 w-10 shrink-0" aria-hidden="true">
     <rect width="64" height="64" rx="16" fill={light ? '#ffffff' : '#0b5ea8'} />
     <path d="M27 14h10v13h13v10H37v13H27V37H14V27h13z" fill={light ? '#0b5ea8' : '#ffffff'} />

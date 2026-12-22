@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 interface Props { title: string; lead?: string; crumb?: string }
 const { title, lead, crumb } = Astro.props;
 ---
@@ -7,7 +8,7 @@ const { title, lead, crumb } = Astro.props;
   <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-500/30 blur-3xl"></div>
   <div class="container-x relative py-16 sm:py-20">
     <nav class="text-sm text-brand-100" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-white">Home</a> <span class="mx-2">/</span> <span class="text-white">{crumb ?? title}</span>
+      <a href={u('/')} class="hover:text-white">Home</a> <span class="mx-2">/</span> <span class="text-white">{crumb ?? title}</span>
     </nav>
     <h1 class="mt-4 max-w-3xl text-4xl font-extrabold sm:text-5xl">{title}</h1>
     {lead && <p class="mt-4 max-w-2xl text-lg text-brand-100">{lead}</p>}
