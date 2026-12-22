@@ -1,17 +1,24 @@
 ---
 import { u } from '../lib/url';
-interface Props { title: string; lead?: string; crumb?: string }
-const { title, lead, crumb } = Astro.props;
+// image: optional background photo from /public/images
+interface Props { title: string; lead?: string; crumb?: string; image?: string }
+const { title, lead, crumb, image } = Astro.props;
 ---
-<section class="relative overflow-hidden bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 text-white">
-  <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:22px 22px"></div>
-  <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-500/30 blur-3xl"></div>
-  <div class="container-x relative py-16 sm:py-20">
-    <nav class="text-sm text-brand-100" aria-label="Breadcrumb">
+<section class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 text-white">
+  {image && (
+    <>
+      <img src={u(image)} alt="" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/80 to-brand-800/40"></div>
+    </>
+  )}
+  {!image && <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:22px 22px"></div>}
+  <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-500/20 blur-3xl"></div>
+  <div class:list={['container-x relative', image ? 'py-24 sm:py-32' : 'py-16 sm:py-20']}>
+    <nav class="text-sm font-semibold uppercase tracking-wider text-brand-100" aria-label="Breadcrumb">
       <a href={u('/')} class="hover:text-white">Home</a> <span class="mx-2">/</span> <span class="text-white">{crumb ?? title}</span>
     </nav>
-    <h1 class="mt-4 max-w-3xl text-4xl font-extrabold sm:text-5xl">{title}</h1>
-    {lead && <p class="mt-4 max-w-2xl text-lg text-brand-100">{lead}</p>}
+    <h1 class="mt-4 max-w-3xl text-4xl sm:text-6xl">{title}</h1>
+    {lead && <p class="mt-5 max-w-2xl text-lg text-brand-100 sm:text-xl">{lead}</p>}
     <slot />
   </div>
 </section>

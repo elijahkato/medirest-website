@@ -3,10 +3,10 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import DepartmentCard from '../../components/DepartmentCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { departments } from '../../data/site';
+import { departments, images } from '../../data/site';
 ---
 <Base title="Our Services" description="Medirest Hospital services: consultation, paediatrics, obstetrics & gynaecology, laboratory, surgery, dental, pharmacy, eye clinic, radiology, physiotherapy and more.">
-  <PageHero title="Our services" lead="Seventeen services under one roof — and many services are also available as online consultations." crumb="Services" />
+  <PageHero title="Our services" lead="Seventeen services under one roof — and many services are also available as online consultations." crumb="Services" image={images.aboutSecond} />
   <section class="container-x py-20">
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {departments.map((d) => <div class="reveal"><DepartmentCard dept={d} /></div>)}

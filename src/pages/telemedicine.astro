@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { site, departments } from '../data/site';
+import { site, departments, images } from '../data/site';
 
 const suitable = [
   'Follow-up after a hospital visit',
@@ -33,7 +33,7 @@ const faqs = [
 ];
 ---
 <Base title="Telemedicine — See a Doctor Online" description="Book a secure online video consultation with a licensed Medirest Hospital doctor from anywhere in Nigeria or abroad.">
-  <PageHero title="See a Medirest doctor online" lead="Secure video consultations with licensed doctors — from your home, office, or anywhere in the world." crumb="Telemedicine">
+  <PageHero title="See a Medirest doctor online" lead="Secure video consultations with licensed doctors — from your home, office, or anywhere in the world." crumb="Telemedicine" image={images.telemedicine}>
     <div class="mt-8 flex flex-wrap gap-4">
       <a href={u('/book?type=telemedicine')} class="btn-accent !px-7 !py-3.5"><Icon name="video" class="h-5 w-5" /> Book an online consultation</a>
       <a href="#how" class="btn-ghost !px-7 !py-3.5">How it works</a>

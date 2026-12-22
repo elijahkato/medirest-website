@@ -1,8 +1,26 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
+import { images, departments } from '../data/site';
+
+// Content adapted from Medirest's current website (mediresthospital.com/about-us and home page)
+const challenges = [
+  { icon: 'plane', title: 'Medical tourism', text: 'Nigerians spend over $2 billion every year travelling abroad for treatment.' },
+  { icon: 'clock', title: 'Slow emergency response', text: 'Long waits for experts during emergencies are unacceptable in modern healthcare.' },
+  { icon: 'users', title: 'Shortage of skilled staff', text: 'Many healthcare workers are dissatisfied and leaving the country for greener pastures.' },
+  { icon: 'clipboard-list', title: 'Poor patient information', text: 'Patients rarely get quality, timely information to make informed decisions about their care.' },
+];
+
+const responses = [
+  { icon: 'shield-check', title: 'World-class care at home', text: 'Specialist services in Abuja built on global best practice — so you don’t have to travel abroad.' },
+  { icon: 'siren', title: 'Care when it matters', text: 'An accident & emergency unit and a hospital open 24 hours, 7 days a week.' },
+  { icon: 'message-circle', title: 'Informed, empowered patients', text: 'Clear explanations, health counselling and telemedicine so you understand every decision.' },
+];
+
+const commitments = ['Timely', 'Quality', 'Client-centred', 'Enthusiasm', 'Dignity'];
 
 const objectives = [
   'Create a visible and compassionate healthcare system in Nigeria.',
@@ -11,62 +29,150 @@ const objectives = [
   'Make healthcare affordable and readily accessible to our clients.',
 ];
 ---
-<Base title="About Us" description="Medirest Hospital, Abuja — our story, vision, mission and leadership.">
-  <PageHero title="About Medirest Hospital" lead="A healthcare provider committed to delivering quality, efficient and cost-effective health services." crumb="About" />
+<Base title="About Us" description="Medirest Hospital, Abuja — why we exist, our vision, mission, objectives and how the Medirest Group is run.">
+  <PageHero title="Restoring hope in Nigerian healthcare" lead="Medirest Hospital is a growing healthcare provider built to close the gaps in Nigeria’s health system — with quality, efficient and cost-effective care." crumb="About us" image={images.aboutMain} />
 
-  <section class="container-x grid gap-14 py-24 lg:grid-cols-2">
-    <div class="reveal">
-      <span class="eyebrow">Our story</span>
-      <h2 class="section-title">Care that keeps Nigerians at home</h2>
-      <div class="mt-6 space-y-4 leading-relaxed text-muted">
-        <p>Medirest Hospital was founded with a range of expertise to fill existing gaps in Nigeria’s health sector. Having seen widespread dissatisfaction with the status quo in hospitals and healthcare services, we set out to stem the tide of medical tourism, on which Nigerians spend over $2 billion every year.</p>
-        <p>Our inpatient and outpatient facilities, maternity and fertility clinics, surgical services and accident and emergency unit are designed to give patients the standard of care they would travel abroad for — right here in Abuja.</p>
+  <!-- WHY WE EXIST -->
+  <section class="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
+    <div class="reveal relative">
+      <img src={u(images.aboutSecond)} alt="The Medirest medical team" class="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl" loading="lazy" />
+      <div class="absolute -bottom-8 -right-4 w-64 rounded-2xl bg-brand-600 p-6 text-white shadow-2xl sm:-right-8">
+        <p class="font-display text-5xl font-black">$2bn+</p>
+        <p class="mt-2 text-sm text-brand-50">spent by Nigerians every year on medical treatment abroad</p>
       </div>
     </div>
-    <div class="reveal grid gap-5">
-      <div class="rounded-3xl bg-brand-600 p-8 text-white">
-        <Icon name="star" class="h-8 w-8 text-accent-400" />
-        <h3 class="mt-4 text-xl font-bold">Our vision</h3>
-        <p class="mt-2 text-brand-100">To be the benchmark health service provider where people and institutions can access timely and quality client-centred care that is characterised by enthusiasm and dignity.</p>
-      </div>
-      <div class="rounded-3xl bg-brand-900 p-8 text-white">
-        <Icon name="heart-pulse" class="h-8 w-8 text-accent-400" />
-        <h3 class="mt-4 text-xl font-bold">Our mission</h3>
-        <p class="mt-2 text-brand-100">To provide excellent, wholesome clinical and consultancy services using the best global practices in a culturally diverse environment.</p>
+    <div class="reveal">
+      <span class="eyebrow">Why Medirest exists</span>
+      <h2 class="section-title">A health system that needs better answers</h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+        <p>Nigeria’s health system faces serious challenges — economic pressure, a shortage of critical health workers, and outdated equipment and infrastructure. Many people have lost hope, and many health workers are queueing to emigrate.</p>
+        <p>Medirest Hospital was established to fill these gaps and stem the tide of medical tourism. We believe a hospital can restore hope and bring relief to people seeking care, <strong class="text-brand-900">without compromising the business of medicine</strong>.</p>
       </div>
     </div>
   </section>
 
+  <!-- CHALLENGE → RESPONSE -->
   <section class="bg-brand-50">
     <div class="container-x py-24">
-      <span class="eyebrow">Our objectives</span>
-      <h2 class="section-title">What we are working towards</h2>
-      <div class="mt-10 grid gap-5 sm:grid-cols-2">
-        {objectives.map((o, i) => (
-          <div class="reveal flex gap-5 rounded-2xl bg-white p-7 shadow-sm">
-            <span class="font-display text-3xl font-extrabold text-accent-500">0{i + 1}</span>
-            <p class="text-muted">{o}</p>
+      <div class="reveal mx-auto max-w-3xl text-center">
+        <span class="eyebrow justify-center">The problem we’re solving</span>
+        <h2 class="section-title">Four challenges. One committed response.</h2>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {challenges.map((c) => (
+          <div class="reveal rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-100">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-emergency"><Icon name={c.icon} class="h-6 w-6" /></span>
+            <h3 class="mt-5 text-lg text-brand-900">{c.title}</h3>
+            <p class="mt-2 text-[15px] text-muted">{c.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-6 grid gap-5 lg:grid-cols-3">
+        {responses.map((r) => (
+          <div class="reveal flex gap-5 rounded-2xl bg-brand-800 p-7 text-white">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-500"><Icon name={r.icon} class="h-6 w-6" /></span>
+            <div><h3 class="text-lg">{r.title}</h3><p class="mt-1.5 text-[15px] text-brand-100">{r.text}</p></div>
           </div>
         ))}
       </div>
     </div>
   </section>
 
+  <!-- VISION & MISSION -->
   <section class="container-x py-24">
-    <span class="eyebrow">Leadership</span>
-    <h2 class="section-title">How Medirest is run</h2>
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
-      {[
-        ['Chairman / Chief Executive Officer', 'Presides over the Medirest Group, covering both on-site and off-site portfolios.'],
-        ['Medical Director', 'Oversees the day-to-day running of the hospital and supervises the heads of each unit.'],
-        ['Chief Operations Officer', 'Manages the off-shore Medirest team and international partnerships.'],
-      ].map(([role, text]) => (
-        <div class="reveal card p-7">
-          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600"><Icon name="user-round" class="h-7 w-7" /></span>
-          <h3 class="mt-5 font-bold text-brand-900">{role}</h3>
-          <p class="mt-2 text-sm text-muted">{text}</p>
-        </div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-brand-600 p-10 text-white sm:p-12">
+        <Icon name="eye" class="absolute -right-6 -top-6 h-44 w-44 text-white/10" />
+        <span class="text-sm font-bold uppercase tracking-[0.2em] text-brand-100">Our vision</span>
+        <p class="relative mt-5 text-2xl font-semibold leading-snug sm:text-3xl">To be the benchmark health service provider where people and institutions can access timely and quality client-centred care, characterised by enthusiasm and dignity.</p>
+      </div>
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-brand-900 p-10 text-white sm:p-12">
+        <Icon name="heart-pulse" class="absolute -right-6 -top-6 h-44 w-44 text-white/10" />
+        <span class="text-sm font-bold uppercase tracking-[0.2em] text-accent-400">Our mission</span>
+        <p class="relative mt-5 text-2xl font-semibold leading-snug sm:text-3xl">To provide excellent, wholesome clinical and consultancy services using the best global practices in a culturally diverse environment.</p>
+      </div>
+    </div>
+    <div class="reveal mt-6 flex flex-wrap items-center justify-center gap-3">
+      <span class="mr-2 text-sm font-bold uppercase tracking-[0.2em] text-muted">What we promise</span>
+      {commitments.map((c) => (
+        <span class="flex items-center gap-2 rounded-full border border-brand-200 bg-white px-5 py-2.5 font-bold text-brand-800"><Icon name="check" class="h-4 w-4 text-accent-500" /> {c}</span>
       ))}
+    </div>
+  </section>
+
+  <!-- OBJECTIVES -->
+  <section class="bg-brand-900 text-white">
+    <div class="container-x grid gap-14 py-24 lg:grid-cols-[1fr_1.4fr]">
+      <div class="reveal">
+        <span class="eyebrow !text-accent-400">Our objectives</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl">What we work towards every day</h2>
+        <p class="mt-4 text-lg text-brand-100">Four goals guide every decision we make — from how we treat patients to the technology we invest in.</p>
+        <img src={u(images.telemedicine)} alt="A patient on a video consultation with a Medirest doctor" class="mt-8 aspect-[16/10] w-full rounded-2xl object-cover ring-1 ring-white/10" loading="lazy" />
+      </div>
+      <ol class="grid gap-5 sm:grid-cols-2">
+        {objectives.map((o, i) => (
+          <li class="reveal rounded-2xl border border-white/10 bg-white/5 p-7">
+            <span class="font-display text-5xl font-black text-accent-400">0{i + 1}</span>
+            <p class="mt-4 text-lg leading-relaxed text-brand-50">{o}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP STRUCTURE -->
+  <section class="container-x py-24">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <span class="eyebrow justify-center">Leadership</span>
+      <h2 class="section-title">How the Medirest Group is run</h2>
+      <p class="section-lead mx-auto">The Medirest Group brings together on-site and off-site portfolios under one leadership.</p>
+    </div>
+
+    <div class="reveal mx-auto mt-14 max-w-4xl">
+      <div class="mx-auto max-w-sm rounded-2xl bg-brand-800 p-6 text-center text-white shadow-xl">
+        <Icon name="star" class="mx-auto h-7 w-7 text-accent-400" />
+        <h3 class="mt-3 text-xl">Chairman / Chief Executive Officer</h3>
+        <p class="mt-1 text-sm text-brand-100">Presides over the Medirest Group</p>
+      </div>
+      <div class="mx-auto h-10 w-0.5 bg-brand-200"></div>
+      <div class="mx-auto hidden h-0.5 w-1/2 bg-brand-200 md:block"></div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {[
+          ['hospital', 'Medical Director', 'Oversees the day-to-day running of Medirest Hospital and supervises the heads of each unit.', 'On-site'],
+          ['plane', 'Chief Operations Officer', 'Manages the off-shore Medirest team and international operations.', 'Off-site'],
+        ].map(([icon, role, text, tag]) => (
+          <div class="relative">
+            <div class="mx-auto hidden h-10 w-0.5 bg-brand-200 md:block"></div>
+            <div class="card !translate-y-0 p-7 text-center">
+              <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600"><Icon name={icon} class="h-7 w-7" /></span>
+              <span class="mt-4 inline-block rounded-full bg-accent-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-600">{tag}</span>
+              <h3 class="mt-3 text-xl text-brand-900">{role}</h3>
+              <p class="mt-2 text-[15px] text-muted">{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-center text-sm text-muted">Both report directly to the Chairman/CEO.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES SNAPSHOT -->
+  <section class="bg-brand-50">
+    <div class="container-x py-20">
+      <div class="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <span class="eyebrow">What we offer</span>
+          <h2 class="section-title">{departments.length} services under one roof</h2>
+        </div>
+        <a href={u('/services')} class="btn-primary shrink-0">Explore all services <Icon name="arrow-right" class="h-4 w-4" /></a>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-3">
+        {departments.map((d) => (
+          <a href={u(`/services/${d.slug}`)} class="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-brand-900 shadow-sm ring-1 ring-slate-100 transition hover:bg-brand-600 hover:text-white">
+            <Icon name={d.icon} class="h-4 w-4" /> {d.name}
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
