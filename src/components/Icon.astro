@@ -1,0 +1,18 @@
+---
+// Inline Lucide icons (ISC licence) — pass the icon name, e.g. <Icon name="phone" />
+interface Props { name: string; class?: string; label?: string }
+const { name, class: className = 'h-5 w-5', label } = Astro.props;
+
+const icons = import.meta.glob('/node_modules/lucide-static/icons/*.svg', {
+  query: '?raw', import: 'default', eager: true,
+}) as Record<string, string>;
+
+const raw = icons[`/node_modules/lucide-static/icons/${name}.svg`];
+if (!raw) throw new Error(`Icon "${name}" not found`);
+
+const svg = raw
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/<svg[^>]*>/, (tag) => tag.replace(/\s(width|height|class)="[^"]*"/g, ''))
+  .replace('<svg', `<svg class="${className}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}`);
+---
+<Fragment set:html={svg} />

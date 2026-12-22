@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
+
+  /* Medirest brand palette — swap these once the hospital confirms its colours */
+  --color-brand-50: #eef6fd;
+  --color-brand-100: #d6e9f9;
+  --color-brand-200: #aed3f3;
+  --color-brand-500: #1a7fd4;
+  --color-brand-600: #0b5ea8;
+  --color-brand-700: #094c88;
+  --color-brand-800: #0a3d6b;
+  --color-brand-900: #0a2c4d;
+  --color-accent-400: #2cc9b5;
+  --color-accent-500: #13b0a0;
+  --color-accent-600: #0c8f83;
+  --color-ink: #0f1d2e;
+  --color-muted: #5b6b7e;
+  --color-emergency: #d92d3a;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans text-ink bg-white antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 3px solid var(--color-accent-500); outline-offset: 2px; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition; }
+@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/20; }
+@utility btn-accent { @apply btn bg-accent-500 text-white hover:bg-accent-600 shadow-lg shadow-accent-500/20; }
+@utility btn-ghost { @apply btn border border-white/40 text-white hover:bg-white/10; }
+@utility btn-outline { @apply btn border border-brand-600 text-brand-600 hover:bg-brand-50; }
+@utility eyebrow { @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-600; &::before { content: ""; @apply h-0.5 w-6 rounded bg-accent-500; } }
+@utility section-title { @apply mt-3 text-3xl font-extrabold text-brand-900 sm:text-4xl; }
+@utility section-lead { @apply mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg; }
+@utility card { @apply rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/5; }
+@utility field { @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-brand-900; }
+
+/* Reveal-on-scroll, disabled for people who prefer reduced motion */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}

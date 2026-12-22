@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site, departments } from '../data/site';
+
+const suitable = [
+  'Follow-up after a hospital visit',
+  'Reviewing laboratory or scan results',
+  'Prescription reviews and refills (where safe)',
+  'Antenatal and postnatal check-ins',
+  'Fertility consultations',
+  'Stress, sleep and wellbeing support',
+  'General health advice and counselling',
+  'Second opinions and specialist referral',
+];
+const notSuitable = [
+  'Chest pain, difficulty breathing or heavy bleeding',
+  'Serious injuries, accidents or burns',
+  'Loss of consciousness, seizures or stroke signs',
+  'Labour or pregnancy emergencies',
+  'Anything that needs a physical examination or test today',
+];
+const faqs = [
+  ['What do I need for an online consultation?', 'A smartphone, tablet or laptop with a camera and microphone, and a stable internet connection. No app download is needed — the call opens in your browser.'],
+  ['What if my network is poor?', 'The call switches to audio-only when the connection is weak. If that also fails, your doctor will phone you so your consultation can continue.'],
+  ['Is my consultation private?', 'Yes. Calls are encrypted and are not recorded unless you agree. Your information is handled in line with the Nigeria Data Protection Act 2023.'],
+  ['Who will I speak to?', 'A licensed Medirest doctor registered with the Medical and Dental Council of Nigeria (MDCN), matched to the type of consultation you book.'],
+  ['How do I pay? Can I use my HMO?', 'You pay online when booking, by card, bank transfer or USSD. Please contact us to check whether your HMO covers online consultations.'],
+  ['What happens if I need to come in?', 'If your doctor decides you need an examination or tests, they will book you in for a hospital visit at Medirest.'],
+];
+---
+<Base title="Telemedicine — See a Doctor Online" description="Book a secure online video consultation with a licensed Medirest Hospital doctor from anywhere in Nigeria or abroad.">
+  <PageHero title="See a Medirest doctor online" lead="Secure video consultations with licensed doctors — from your home, office, or anywhere in the world." crumb="Telemedicine">
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="/book?type=telemedicine" class="btn-accent !px-7 !py-3.5"><Icon name="video" class="h-5 w-5" /> Book an online consultation</a>
+      <a href="#how" class="btn-ghost !px-7 !py-3.5">How it works</a>
+    </div>
+  </PageHero>
+
+  <!-- How it works -->
+  <section id="how" class="container-x scroll-mt-24 py-24">
+    <div class="text-center"><span class="eyebrow justify-center">How it works</span><h2 class="section-title">Four simple steps</h2></div>
+    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {[
+        ['clipboard-list', 'Choose your consultation', 'Select the service and, if you like, your preferred doctor.'],
+        ['calendar-check', 'Pick a time', 'Choose a date and time that works for you.'],
+        ['credit-card', 'Pay securely', 'Pay online by card, transfer or USSD. You’ll get a receipt by email.'],
+        ['video', 'Join your call', 'Tap the private link we send by email and WhatsApp at your appointment time.'],
+      ].map(([icon, title, text], i) => (
+        <div class="reveal card relative p-7">
+          <span class="absolute right-6 top-6 font-display text-5xl font-extrabold text-brand-50">0{i + 1}</span>
+          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500 text-white"><Icon name={icon} class="h-7 w-7" /></span>
+          <h3 class="mt-6 text-lg font-bold text-brand-900">{title}</h3>
+          <p class="mt-2 text-sm text-muted">{text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Suitable / not suitable -->
+  <section class="bg-brand-50">
+    <div class="container-x grid gap-8 py-24 lg:grid-cols-2">
+      <div class="reveal rounded-3xl bg-white p-9 shadow-sm">
+        <h2 class="flex items-center gap-3 text-2xl font-extrabold text-brand-900"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent-500/15 text-accent-600"><Icon name="check" class="h-5 w-5" /></span> Good for online care</h2>
+        <ul class="mt-6 space-y-3">
+          {suitable.map((s) => <li class="flex gap-3 text-muted"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-accent-500" />{s}</li>)}
+        </ul>
+      </div>
+      <div class="reveal rounded-3xl bg-white p-9 shadow-sm ring-2 ring-red-100">
+        <h2 class="flex items-center gap-3 text-2xl font-extrabold text-brand-900"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 text-emergency"><Icon name="siren" class="h-5 w-5" /></span> Come in or call instead</h2>
+        <ul class="mt-6 space-y-3">
+          {notSuitable.map((s) => <li class="flex gap-3 text-muted"><Icon name="x" class="mt-0.5 h-5 w-5 shrink-0 text-emergency" />{s}</li>)}
+        </ul>
+        <a href={`tel:${site.emergencyPhone}`} class="btn mt-8 bg-emergency text-white hover:bg-red-700"><Icon name="phone" class="h-4 w-4" /> Emergency: {site.emergencyDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services available online -->
+  <section class="container-x py-24">
+    <span class="eyebrow">Available online</span>
+    <h2 class="section-title">Services you can book as telemedicine</h2>
+    <div class="mt-10 flex flex-wrap gap-3">
+      {departments.filter((d) => d.online).map((d) => (
+        <a href={`/departments/${d.slug}`} class="flex items-center gap-2 rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-brand-900 hover:border-brand-500 hover:bg-brand-50">
+          <Icon name={d.icon} class="h-4 w-4 text-brand-600" /> {d.name}
+        </a>
+      ))}
+    </div>
+    <!-- TODO: add consultation fees once the hospital confirms them -->
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-brand-50">
+    <div class="container-x max-w-4xl py-24">
+      <div class="text-center"><span class="eyebrow justify-center">Questions</span><h2 class="section-title">Telemedicine FAQs</h2></div>
+      <div class="mt-12 space-y-4">
+        {faqs.map(([q, a]) => (
+          <details class="group rounded-2xl bg-white p-6 shadow-sm open:shadow-md">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-brand-900">
+              {q}<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 leading-relaxed text-muted">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

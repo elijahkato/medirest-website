@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site, departments } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="bg-brand-900 text-brand-100">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <Logo light />
+      <p class="mt-5 text-sm leading-relaxed text-brand-200/80">
+        Quality, efficient and cost-effective healthcare in Abuja — so Nigerians can get world-class care without travelling abroad.
+      </p>
+      <div class="mt-6 flex gap-3">
+        <a href={site.social.facebook} target="_blank" rel="noopener" class="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold hover:bg-white/20">Facebook</a>
+        <a href={site.social.instagram} target="_blank" rel="noopener" class="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold hover:bg-white/20">Instagram</a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-base font-bold text-white">Departments</h3>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        {departments.slice(0, 7).map((d) => (
+          <li><a href={`/departments/${d.slug}`} class="hover:text-white">{d.name}</a></li>
+        ))}
+        <li><a href="/departments" class="font-semibold text-accent-400 hover:text-white">All departments →</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-base font-bold text-white">Patients</h3>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        <li><a href="/book" class="hover:text-white">Book a hospital visit</a></li>
+        <li><a href="/telemedicine" class="hover:text-white">Telemedicine</a></li>
+        <li><a href="/about" class="hover:text-white">About Medirest</a></li>
+        <li><a href="/contact" class="hover:text-white">Contact & directions</a></li>
+        <li><a href="/privacy" class="hover:text-white">Privacy policy</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-base font-bold text-white">Visit or call us</h3>
+      <ul class="mt-5 space-y-4 text-sm">
+        <li class="flex gap-3"><Icon name="map-pin" class="mt-0.5 h-5 w-5 shrink-0 text-accent-400" /> {site.address}</li>
+        <li class="flex gap-3"><Icon name="phone" class="mt-0.5 h-5 w-5 shrink-0 text-accent-400" /> <a href={`tel:${site.phoneMain}`} class="hover:text-white">{site.phoneMainDisplay}</a></li>
+        <li class="flex gap-3"><Icon name="mail" class="mt-0.5 h-5 w-5 shrink-0 text-accent-400" /> <a href={`mailto:${site.email}`} class="hover:text-white">{site.email}</a></li>
+        <li class="flex gap-3"><Icon name="clock" class="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
+          <span>{site.hours.map((h) => (<span class="block">{h.days}: {h.time}</span>))}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-brand-200/70 sm:flex-row">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <p>Designed, built & secured by <a href={site.builtBy.url} target="_blank" rel="noopener" class="font-semibold text-white hover:text-accent-400">{site.builtBy.name}</a></p>
+    </div>
+  </div>
+</footer>

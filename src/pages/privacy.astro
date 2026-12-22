@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy Policy" description="How Medirest Hospital collects, uses and protects your personal data.">
+  <PageHero title="Privacy policy" crumb="Privacy" />
+  <!-- DRAFT: must be reviewed by Medirest (and ideally a lawyer) for NDPA 2023 compliance before launch -->
+  <section class="container-x max-w-3xl py-20">
+    <p class="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">Draft for review — to be confirmed by Medirest Hospital before publication.</p>
+    <div class="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-brand-900">
+      <div><h2>Who we are</h2><p class="mt-2">{site.name}, {site.address}. Contact: {site.email}.</p></div>
+      <div><h2>What we collect</h2><p class="mt-2">When you book an appointment we collect your name, phone number, email address, the service you need and your preferred date and time. We do not ask for medical details on the website.</p></div>
+      <div><h2>How we use it</h2><p class="mt-2">Only to manage your appointment, contact you about it, process payment for online consultations, and improve our services. We never sell your data.</p></div>
+      <div><h2>Online consultations</h2><p class="mt-2">Video calls are encrypted and are not recorded unless you give consent. Clinical notes are kept in the hospital’s secure medical records, not on this website.</p></div>
+      <div><h2>Your rights</h2><p class="mt-2">Under the Nigeria Data Protection Act 2023 you may ask to see, correct or delete your personal data. Email {site.email} to make a request.</p></div>
+    </div>
+  </section>
+</Base>

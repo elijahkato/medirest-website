@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=15&output=embed`;
+---
+<Base title="Contact & Directions" description="Contact Medirest Hospital, Asokoro Extension, Abuja — phone, email, WhatsApp and directions.">
+  <PageHero title="Contact us" lead="Call, message or visit — we’re here to help." crumb="Contact" />
+
+  <section class="container-x grid gap-6 py-20 md:grid-cols-2 lg:grid-cols-4">
+    {[
+      ['map-pin', 'Visit us', site.address, null],
+      ['phone', 'Call us', [site.phoneMainDisplay, ...site.phonesOther.map((p) => p.replace('+234', '0'))].join(' · '), `tel:${site.phoneMain}`],
+      ['mail', 'Email us', site.email, `mailto:${site.email}`],
+      ['message-circle', 'WhatsApp', 'Chat with our front desk', `https://wa.me/${site.whatsapp}`],
+    ].map(([icon, title, text, href]) => (
+      <div class="reveal card p-7">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Icon name={icon!} class="h-6 w-6" /></span>
+        <h2 class="mt-5 font-bold text-brand-900">{title}</h2>
+        {href ? <a href={href} class="mt-2 block text-sm text-muted hover:text-brand-600">{text}</a> : <p class="mt-2 text-sm text-muted">{text}</p>}
+      </div>
+    ))}
+  </section>
+
+  <section class="container-x pb-24">
+    <div class="overflow-hidden rounded-3xl border border-slate-100 shadow-sm">
+      <iframe title="Map showing Medirest Hospital" src={mapSrc} class="h-[420px] w-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</Base>

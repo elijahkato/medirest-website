@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+
+const objectives = [
+  'Create a visible and compassionate healthcare system in Nigeria.',
+  'Deliver services that meet the critical needs of our clients using best global practices.',
+  'Employ technology and human skills to solve the health and medical problems of our clients.',
+  'Make healthcare affordable and readily accessible to our clients.',
+];
+---
+<Base title="About Us" description="Medirest Hospital, Abuja — our story, vision, mission and leadership.">
+  <PageHero title="About Medirest Hospital" lead="A healthcare provider committed to delivering quality, efficient and cost-effective health services." crumb="About" />
+
+  <section class="container-x grid gap-14 py-24 lg:grid-cols-2">
+    <div class="reveal">
+      <span class="eyebrow">Our story</span>
+      <h2 class="section-title">Care that keeps Nigerians at home</h2>
+      <div class="mt-6 space-y-4 leading-relaxed text-muted">
+        <p>Medirest Hospital was founded with a range of expertise to fill existing gaps in Nigeria’s health sector. Having seen widespread dissatisfaction with the status quo in hospitals and healthcare services, we set out to stem the tide of medical tourism, on which Nigerians spend over $2 billion every year.</p>
+        <p>Our inpatient and outpatient facilities, maternity and fertility clinics, surgical services and accident and emergency unit are designed to give patients the standard of care they would travel abroad for — right here in Abuja.</p>
+      </div>
+    </div>
+    <div class="reveal grid gap-5">
+      <div class="rounded-3xl bg-brand-600 p-8 text-white">
+        <Icon name="star" class="h-8 w-8 text-accent-400" />
+        <h3 class="mt-4 text-xl font-bold">Our vision</h3>
+        <p class="mt-2 text-brand-100">To be the benchmark health service provider where people and institutions can access timely and quality client-centred care that is characterised by enthusiasm and dignity.</p>
+      </div>
+      <div class="rounded-3xl bg-brand-900 p-8 text-white">
+        <Icon name="heart-pulse" class="h-8 w-8 text-accent-400" />
+        <h3 class="mt-4 text-xl font-bold">Our mission</h3>
+        <p class="mt-2 text-brand-100">To provide excellent, wholesome clinical and consultancy services using the best global practices in a culturally diverse environment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-50">
+    <div class="container-x py-24">
+      <span class="eyebrow">Our objectives</span>
+      <h2 class="section-title">What we are working towards</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        {objectives.map((o, i) => (
+          <div class="reveal flex gap-5 rounded-2xl bg-white p-7 shadow-sm">
+            <span class="font-display text-3xl font-extrabold text-accent-500">0{i + 1}</span>
+            <p class="text-muted">{o}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-24">
+    <span class="eyebrow">Leadership</span>
+    <h2 class="section-title">How Medirest is run</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {[
+        ['Chairman / Chief Executive Officer', 'Presides over the Medirest Group, covering both on-site and off-site portfolios.'],
+        ['Medical Director', 'Oversees the day-to-day running of the hospital and supervises the heads of each unit.'],
+        ['Chief Operations Officer', 'Manages the off-shore Medirest team and international partnerships.'],
+      ].map(([role, text]) => (
+        <div class="reveal card p-7">
+          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600"><Icon name="user-round" class="h-7 w-7" /></span>
+          <h3 class="mt-5 font-bold text-brand-900">{role}</h3>
+          <p class="mt-2 text-sm text-muted">{text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

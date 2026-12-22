@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import type { Department } from '../data/site';
+interface Props { dept: Department }
+const { dept } = Astro.props;
+---
+<a href={`/departments/${dept.slug}`} class="card group flex flex-col p-7">
+  <div class="flex items-start justify-between">
+    <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+      <Icon name={dept.icon} class="h-7 w-7" />
+    </span>
+    {dept.online && (
+      <span class="flex items-center gap-1 rounded-full bg-accent-500/10 px-2.5 py-1 text-[11px] font-bold text-accent-600">
+        <Icon name="video" class="h-3.5 w-3.5" /> Online
+      </span>
+    )}
+  </div>
+  <h3 class="mt-6 text-lg font-bold text-brand-900">{dept.name}</h3>
+  <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{dept.short}</p>
+  <span class="mt-5 flex items-center gap-1 text-sm font-semibold text-brand-600">
+    Learn more <Icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
+  </span>
+</a>
