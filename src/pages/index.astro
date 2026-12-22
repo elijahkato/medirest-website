@@ -1,196 +1,252 @@
 ---
 import { u } from '../lib/url';
-import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import DepartmentCard from '../components/DepartmentCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, departments, testimonials, images } from '../data/site';
+import { site, departments, doctors, testimonials, images } from '../data/site';
 
-const dirServices = departments.map((d) => ({
-  ...d,
-  img: d.image && existsSync(`public${d.image}`) ? u(d.image) : '',
-}));
+const highlights = [
+  { icon: 'shield-check', title: 'Best global practices', text: 'Clinical care and consultancy guided by international standards, delivered locally.' },
+  { icon: 'users', title: 'Client-centred team', text: 'Doctors, nurses and specialists who treat every patient with enthusiasm and dignity.' },
+  { icon: 'activity', title: 'Technology-led care', text: 'Modern diagnostics, digital records and telemedicine to solve health problems faster.' },
+];
 
-const steps = [
-  { title: 'Choose your consultation', text: 'Pick the service you need — a follow-up, test results, antenatal check-in, general advice — and, if you like, your doctor.' },
-  { title: 'Pick a time that suits you', text: 'Choose a date and time. Mornings, afternoons and evenings are available.' },
-  { title: 'Pay online', text: 'Pay securely by card, bank transfer or USSD. Your receipt arrives by email.' },
-  { title: 'Join from your phone', text: 'At your appointment time, tap the private link we send by email and WhatsApp. No app to install.' },
+const facts = [
+  { value: '17', label: 'Services under one roof' },
+  { value: 'A&E', label: 'Accident & emergency unit' },
+  { value: 'Online', label: 'Video & audio consultations' },
+  { value: 'Abuja', label: 'Guzape Paradise Hills' },
 ];
 ---
 <Base>
-  <!-- ============ HERO: full-bleed photo, signage strip ============ -->
-  <section class="relative isolate flex min-h-[min(calc(100svh-120px),880px)] flex-col overflow-hidden bg-brand-900 text-white">
-    <div class="absolute inset-0 -z-10 overflow-hidden">
-      <div class="h-full w-full -scale-x-100"><img data-parallax src={u(images.hero)} alt="" class="h-[115%] w-full object-cover object-[35%_30%]" fetchpriority="high" /></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/60 to-transparent"></div>
-    </div>
+  <!-- ===== HERO ===== -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 text-white">
+    <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:24px 24px"></div>
+    <div class="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-brand-500/40 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] rounded-full bg-accent-500/25 blur-3xl"></div>
 
-    <div class="container-x flex flex-1 flex-col justify-center py-14 lg:py-16">
-      <p data-hero-fade class="flex items-center gap-3 text-lg font-semibold text-brand-100">
-        <span class="h-2.5 w-2.5 rounded-full bg-accent-400"></span>
-        Open 24 hours in Guzape, Abuja
-      </p>
-      <h1 class="mt-6 text-[clamp(3rem,7vw,6.4rem)] leading-[0.92]">
-        <span data-hero-line class="line-mask"><span>World-class care,</span></span>
-        <span data-hero-line class="line-mask"><span>right here</span></span>
-        <span data-hero-line class="line-mask"><span>in Abuja.</span></span>
-      </h1>
-      <p data-hero-fade class="mt-8 max-w-[46ch] text-xl leading-relaxed text-brand-50/90">
-        Specialist consultation, maternity, children’s care, surgery and diagnostics in one hospital — and now, a doctor on your phone when you can’t come in.
-      </p>
-      <div data-hero-fade class="mt-10 flex flex-wrap gap-4">
-        <a href={u('/book')} class="btn-primary !px-8 !py-4 text-base">Book a hospital visit</a>
-        <a href={u('/book?type=telemedicine')} class="btn-ghost !px-8 !py-4 text-base"><Icon name="video" class="h-5 w-5" /> See a doctor online</a>
+    <div class="container-x relative grid items-center gap-14 pb-36 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pb-44 lg:pt-24">
+      <div>
+        <span data-hero-fade class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur">
+          <span class="h-2 w-2 rounded-full bg-accent-400"></span> Now offering telemedicine consultations
+        </span>
+        <h1 class="mt-6 text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl">
+          <span data-hero-line class="line-mask"><span>World-class care,</span></span>
+          <span data-hero-line class="line-mask"><span class="text-accent-400">right here at home.</span></span>
+        </h1>
+        <p data-hero-fade class="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">
+          Medirest Hospital brings specialist care, maternity, paediatrics, surgery and diagnostics together in Abuja — and now lets you see a doctor online from anywhere.
+        </p>
+        <div data-hero-fade class="mt-9 flex flex-wrap gap-4">
+          <a href={u('/book?type=telemedicine')} class="btn-accent !px-7 !py-3.5 text-base"><Icon name="video" class="h-5 w-5" /> See a Doctor Online</a>
+          <a href={u('/book')} class="btn-ghost !px-7 !py-3.5 text-base"><Icon name="calendar-check" class="h-5 w-5" /> Book a Hospital Visit</a>
+        </div>
+        <div data-hero-fade class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-brand-100">
+          <span class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 text-accent-400" /> Licensed doctors</span>
+          <span class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 text-accent-400" /> Secure & private</span>
+          <span class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 text-accent-400" /> Pay online with ease</span>
+        </div>
       </div>
-    </div>
 
-    <!-- Wayfinding signs: colour means the same thing across the whole site -->
-    <div class="overflow-hidden">
-      <div data-signs class="grid md:grid-cols-3">
-        <a href={`tel:${site.emergencyPhone}`} class="group flex items-center justify-between gap-6 bg-emergency px-8 py-7 transition-colors hover:bg-[#bf1f2c] lg:px-12">
-          <span>
-            <span class="block font-display text-3xl font-bold">Emergency</span>
-            <span class="mt-1 block text-lg text-white/85">Call {site.emergencyDisplay}, day or night</span>
-          </span>
-          <Icon name="phone" class="h-9 w-9 shrink-0 transition-transform group-hover:rotate-12" />
-        </a>
-        <a href={u('/book')} class="group flex items-center justify-between gap-6 bg-brand-600 px-8 py-7 transition-colors hover:bg-brand-700 lg:px-12">
-          <span>
-            <span class="block font-display text-3xl font-bold">Book a visit</span>
-            <span class="mt-1 block text-lg text-white/85">Choose a service and a time</span>
-          </span>
-          <Icon name="arrow-right" class="h-9 w-9 shrink-0 transition-transform group-hover:translate-x-2" />
-        </a>
-        <a href={u('/telemedicine')} class="group flex items-center justify-between gap-6 bg-accent-500 px-8 py-7 transition-colors hover:bg-accent-600 lg:px-12">
-          <span>
-            <span class="block font-display text-3xl font-bold">Telemedicine</span>
-            <span class="mt-1 block text-lg text-white/85">Video consultation from home</span>
-          </span>
-          <Icon name="video" class="h-9 w-9 shrink-0 transition-transform group-hover:scale-110" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WHY MEDIREST ============ -->
-  <section class="container-x grid gap-14 py-28 lg:grid-cols-12 lg:gap-10">
-    <div class="lg:col-span-7">
-      <h2 data-mask-heading class="text-[clamp(2.4rem,4.6vw,4.2rem)] text-brand-900">
-        <span class="line-mask"><span>Nigerians spend over</span></span>
-        <span class="line-mask"><span class="text-brand-600">$<span data-count="2">2</span> billion a year</span></span>
-        <span class="line-mask"><span>on treatment abroad.</span></span>
-      </h2>
-      <div class="mt-10 grid gap-8 text-lg leading-relaxed text-muted sm:grid-cols-2">
-        <p>Medirest Hospital was set up to change that — to give people in Abuja timely, quality, client-centred care without boarding a plane.</p>
-        <p>We combine experienced doctors, best global practice and modern technology, and we keep our patients informed at every step so they can make confident decisions.</p>
-      </div>
-      <a href={u('/about')} class="mt-10 inline-flex items-center gap-3 border-b-2 border-brand-600 pb-1 text-lg font-bold text-brand-700 transition-colors hover:border-brand-900 hover:text-brand-900">
-        Read our story <Icon name="arrow-right" class="h-5 w-5" />
-      </a>
-    </div>
-    <div class="lg:col-span-5">
-      <div data-wipe class="overflow-hidden rounded-[var(--radius-sign)]">
-        <img src={u(images.aboutMain)} alt="The reception and waiting area at Medirest Hospital" class="aspect-[4/5] w-full object-cover" loading="lazy" />
+      <!-- Hero photo with floating info cards -->
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div data-hero-photo class="overflow-hidden rounded-[2rem] border-4 border-white/15 shadow-2xl">
+          {images.hero ? (
+            <img data-parallax src={u(images.hero)} alt={images.heroAlt} class="aspect-[4/3] w-full object-cover" width="1200" height="900" fetchpriority="high" />
+          ) : (
+            <div class="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-brand-500 to-accent-500"><Icon name="stethoscope" class="h-20 w-20 text-white/80" /></div>
+          )}
+        </div>
+        <span data-chip class="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1.5 text-xs font-semibold backdrop-blur">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-red-400"></span> Live consultation
+        </span>
+        <div data-chip class="absolute -left-8 top-[55%] hidden rounded-2xl bg-white p-4 text-ink shadow-xl sm:block">
+          <p class="text-xs font-semibold text-muted">Medirest Hospital</p>
+          <p class="mt-1 flex items-center gap-2 font-bold text-brand-900"><Icon name="clock" class="h-4 w-4 text-accent-500" /> Open 24 hours</p>
+        </div>
+        <div data-chip class="absolute -bottom-8 right-6 hidden items-center gap-3 rounded-2xl bg-white p-4 text-ink shadow-xl sm:flex">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent-500/15 text-accent-600"><Icon name="lock" class="h-5 w-5" /></span>
+          <div><p class="text-sm font-bold text-brand-900">Private & encrypted</p><p class="text-xs text-muted">Your consultation stays confidential</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Facts, set as a ruled strip rather than cards -->
-  <section class="container-x pb-28">
-    <div data-rule class="h-px bg-line"></div>
-    <dl class="grid grid-cols-2 lg:grid-cols-4">
-      {[
-        ['Open', '24 hours, every day'],
-        [`${departments.length}`, 'services in one building'],
-        ['Video', 'and audio consultations'],
-        ['Guzape', 'Paradise Hills, Abuja'],
-      ].map(([big, small], i) => (
-        <div class:list={['py-8 pr-6', i > 0 && 'lg:border-l lg:border-line lg:pl-8', i % 2 === 1 && 'border-l border-line pl-6 lg:pl-8']}>
-          <dt class="font-display text-4xl font-bold text-brand-900">{big}</dt>
-          <dd class="mt-1 text-muted">{small}</dd>
+  <!-- ===== QUICK INFO CARDS (overlap hero) ===== -->
+  <section class="container-x relative z-10 -mt-24 lg:-mt-28">
+    <div class="grid gap-5 md:grid-cols-3">
+      <div class="reveal rounded-2xl bg-emergency p-7 text-white shadow-xl shadow-red-900/10">
+        <Icon name="siren" class="h-9 w-9" />
+        <h2 class="mt-4 text-xl font-bold">Emergency?</h2>
+        <p class="mt-2 text-sm text-white/85">Open 24 hours, 7 days a week. Call now or come straight to the hospital.</p>
+        <a href={`tel:${site.emergencyPhone}`} class="mt-5 inline-flex items-center gap-2 text-lg font-extrabold"><Icon name="phone" class="h-5 w-5" /> {site.emergencyDisplay}</a>
+      </div>
+      <div class="reveal rounded-2xl bg-brand-600 p-7 text-white shadow-xl shadow-brand-900/10">
+        <Icon name="calendar-check" class="h-9 w-9" />
+        <h2 class="mt-4 text-xl font-bold">Book an appointment</h2>
+        <p class="mt-2 text-sm text-white/85">Choose a department and time for a hospital visit or an online consultation.</p>
+        <a href={u('/book')} class="mt-5 inline-flex items-center gap-2 font-bold hover:gap-3 transition-all">Book now <Icon name="arrow-right" class="h-4 w-4" /></a>
+      </div>
+      <div class="reveal rounded-2xl bg-white p-7 shadow-xl shadow-brand-900/10 ring-1 ring-slate-100">
+        <Icon name="clock" class="h-9 w-9 text-accent-500" />
+        <h2 class="mt-4 text-xl font-bold text-brand-900">Opening hours</h2>
+        <ul class="mt-3 divide-y divide-slate-100 text-sm">
+          {site.hours.map((h) => (
+            <li class="flex justify-between gap-4 py-2"><span class="text-muted">{h.days}</span><span class="font-semibold text-brand-900">{h.time}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT / WHY MEDIREST ===== -->
+  <section class="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
+    <div class="reveal relative">
+      <div class="grid grid-cols-2 gap-4">
+        {images.aboutMain ? <img src={u(images.aboutMain)} alt="Medirest Hospital" class="aspect-[3/4] w-full rounded-3xl object-cover" loading="lazy" /> : (
+          <div class="flex aspect-[3/4] items-end rounded-3xl bg-gradient-to-br from-brand-100 to-brand-200 p-6">
+            <p class="text-sm font-semibold text-brand-700">Hospital photo<br /><span class="font-normal text-brand-600/70">to be supplied</span></p>
+          </div>
+        )}
+        {images.aboutSecond ? <img src={u(images.aboutSecond)} alt="The Medirest medical team" class="mt-12 aspect-[3/4] w-full rounded-3xl object-cover" loading="lazy" /> : (
+          <div class="mt-12 flex aspect-[3/4] items-end rounded-3xl bg-gradient-to-br from-accent-400/30 to-accent-500/40 p-6">
+            <p class="text-sm font-semibold text-accent-600">Team photo<br /><span class="font-normal text-accent-600/70">to be supplied</span></p>
+          </div>
+        )}
+      </div>
+      <div class="absolute -bottom-6 left-1/2 w-64 -translate-x-1/2 rounded-2xl bg-brand-900 p-5 text-center text-white shadow-2xl">
+        <p class="font-display text-3xl font-extrabold text-accent-400">$<span data-count="2">2</span>bn+</p>
+        <p class="mt-1 text-xs text-brand-100">spent yearly by Nigerians on medical tourism — care we bring home</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <span class="eyebrow">About Medirest</span>
+      <h2 class="section-title">Closing the gap in Nigerian healthcare</h2>
+      <p class="section-lead">
+        Medirest Hospital was established to give Nigerians timely, quality, client-centred care at home — reducing the need to travel abroad for treatment. We combine skilled people, best global practices and modern technology to make healthcare affordable and accessible.
+      </p>
+      <div class="mt-8 space-y-5">
+        {highlights.map((h) => (
+          <div class="flex gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-500/10 text-accent-600"><Icon name={h.icon} class="h-6 w-6" /></span>
+            <div><h3 class="font-bold text-brand-900">{h.title}</h3><p class="mt-1 text-sm text-muted">{h.text}</p></div>
+          </div>
+        ))}
+      </div>
+      <a href={u('/about')} class="btn-primary mt-9">More about us <Icon name="arrow-right" class="h-4 w-4" /></a>
+    </div>
+  </section>
+
+  <!-- ===== FACTS BAND ===== -->
+  <section class="bg-brand-50">
+    <div class="container-x grid grid-cols-2 gap-8 py-14 lg:grid-cols-4">
+      {facts.map((f) => (
+        <div class="reveal text-center">
+          <p class="font-display text-4xl font-extrabold text-brand-600" data-count={/^\d+$/.test(f.value) ? f.value : undefined}>{f.value}</p>
+          <p class="mt-2 text-sm font-medium text-muted">{f.label}</p>
         </div>
       ))}
-    </dl>
-    <div data-rule class="h-px bg-line"></div>
+    </div>
   </section>
 
-  <!-- ============ HOSPITAL DIRECTORY (the signature element) ============ -->
-  <section class="bg-brand-900 text-white">
-    <div class="container-x py-28">
-      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-        <h2 data-mask-heading class="text-[clamp(2.6rem,5vw,4.5rem)] lg:col-span-7">
-          <span class="line-mask"><span>Hospital directory</span></span>
-        </h2>
-        <p class="max-w-[48ch] text-lg text-brand-100 lg:col-span-5">
-          Everything under one roof. Services marked <span class="inline-flex items-center gap-1.5 font-bold text-accent-400"><span class="h-2 w-2 rounded-full bg-accent-400"></span>online</span> can also be booked as a video consultation.
-        </p>
+  <!-- ===== DEPARTMENTS ===== -->
+  <section class="container-x py-24">
+    <div class="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <span class="eyebrow">Our services</span>
+        <h2 class="section-title">Complete care under one roof</h2>
+        <p class="section-lead">From your first consultation to surgery and recovery, our specialists work together around you.</p>
+      </div>
+      <a href={u('/services')} class="btn-outline shrink-0">All 17 services <Icon name="arrow-right" class="h-4 w-4" /></a>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {departments.filter((d) => d.featured).slice(0, 8).map((d) => <div class="reveal"><div data-tilt class="h-full"><DepartmentCard dept={d} /></div></div>)}
+    </div>
+  </section>
+
+  <!-- ===== TELEMEDICINE FEATURE ===== -->
+  <section class="relative overflow-hidden bg-brand-900 text-white">
+    <div class="pointer-events-none absolute right-0 top-0 h-full w-1/2 bg-gradient-to-l from-accent-500/20 to-transparent"></div>
+    <div class="container-x relative grid items-center gap-14 py-24 lg:grid-cols-2">
+      <div class="reveal">
+        <span class="eyebrow !text-accent-400">Telemedicine</span>
+        <h2 class="mt-3 text-3xl font-extrabold sm:text-4xl">See a Medirest doctor from your phone</h2>
+        <p class="mt-4 max-w-xl text-lg text-brand-100">No traffic, no waiting room. Book a secure video consultation with a licensed doctor — for follow-ups, test results, prescription reviews, antenatal check-ins and general advice.</p>
+        <ol class="mt-10 space-y-6">
+          {[
+            ['calendar-check', 'Book a time', 'Pick the type of consultation and a slot that suits you.'],
+            ['credit-card', 'Pay securely', 'Pay online with your card, bank transfer or USSD.'],
+            ['video', 'Join the call', 'Get your private link by email and WhatsApp. Tap it at your appointment time.'],
+          ].map(([icon, title, text], i) => (
+            <li data-step class="flex gap-5">
+              <span class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-500 font-bold"><Icon name={icon} class="h-5 w-5" /><span class="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] font-extrabold text-brand-900">{i + 1}</span></span>
+              <div><h3 class="font-bold">{title}</h3><p class="mt-1 text-sm text-brand-100">{text}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href={u('/book?type=telemedicine')} class="btn-accent">Book an online consultation</a>
+          <a href={u('/telemedicine')} class="btn-ghost">How it works</a>
+        </div>
       </div>
 
-      <ul data-directory class="mt-16 border-t border-white/15">
-        {dirServices.map((d) => (
-          <li>
-            <a href={u(`/services/${d.slug}`)} data-img={d.img || undefined}
-               class="group flex items-center gap-5 border-b border-white/15 py-5 transition-colors hover:bg-white/[0.04] sm:py-6">
-              {d.img && <img src={d.img} alt="" loading="lazy" class="h-14 w-14 shrink-0 rounded-[var(--radius-sign)] object-cover sm:hidden" />}
-              <span class="flex-1 font-display text-2xl font-semibold transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-3 sm:text-[2rem]">{d.name}</span>
-              {d.online && <span class="hidden items-center gap-1.5 text-sm font-bold text-accent-400 sm:flex"><span class="h-2 w-2 rounded-full bg-accent-400"></span>online</span>}
-              <Icon name="arrow-right" class="h-6 w-6 shrink-0 text-brand-200 transition-all duration-500 group-hover:-rotate-45 group-hover:text-white" />
-            </a>
-          </li>
+      <div class="reveal grid gap-4 sm:grid-cols-2">
+        {images.telemedicine && (
+          <img src={u(images.telemedicine)} alt="A patient having a video consultation with a Medirest doctor at home" loading="lazy"
+               class="aspect-[16/9] w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/10 sm:col-span-2" />
+        )}
+        {[
+          ['wifi', 'Works on low data', 'Switches to audio-only if your connection drops.'],
+          ['lock', 'Private & secure', 'Encrypted calls. Nothing is recorded without your consent.'],
+          ['smartphone', 'No app to install', 'Join from any phone or laptop browser.'],
+          ['clipboard-list', 'Continuity of care', 'Your doctor can book you in for a hospital visit if needed.'],
+        ].map(([icon, title, text]) => (
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <Icon name={icon} class="h-7 w-7 text-accent-400" />
+            <h3 class="mt-4 font-bold">{title}</h3>
+            <p class="mt-1 text-sm text-brand-100">{text}</p>
+          </div>
         ))}
-      </ul>
-    </div>
-    <!-- Floating photo that follows the cursor over the directory -->
-    <div data-preview class="pointer-events-none fixed left-0 top-0 z-40 hidden w-72 overflow-hidden rounded-[var(--radius-sign)] opacity-0 shadow-2xl md:block" style="visibility:hidden" aria-hidden="true">
-      <img src="" alt="" class="aspect-[4/3] w-full object-cover" />
+        <p class="rounded-2xl bg-emergency/90 p-5 text-sm sm:col-span-2"><strong>Not for emergencies.</strong> If you or someone else is seriously ill or injured, call {site.emergencyDisplay} or come to the hospital immediately.</p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ TELEMEDICINE: steps light up on scroll ============ -->
-  <section class="container-x grid gap-16 py-28 lg:grid-cols-2">
-    <div class="lg:sticky lg:top-28 lg:self-start">
-      <h2 data-mask-heading class="text-[clamp(2.4rem,4.4vw,4rem)] text-brand-900">
-        <span class="line-mask"><span>See a Medirest doctor</span></span>
-        <span class="line-mask"><span class="text-accent-600">from your phone.</span></span>
-      </h2>
-      <p class="mt-6 max-w-[50ch] text-lg leading-relaxed text-muted">No traffic and no waiting room. A licensed Medirest doctor, a secure video call, and a clear plan — including a hospital visit if you need one.</p>
-      <div data-wipe class="mt-10 overflow-hidden rounded-[var(--radius-sign)]">
-        <img src={u(images.telemedicine)} alt="A woman at home on a video consultation with a Medirest doctor" class="aspect-[16/10] w-full object-cover" loading="lazy" />
-      </div>
+  <!-- ===== DOCTORS ===== -->
+  <section class="container-x py-24">
+    <div class="reveal text-center">
+      <span class="eyebrow justify-center">Our specialists</span>
+      <h2 class="section-title">Meet the people who care for you</h2>
+      <p class="section-lead mx-auto">Experienced, MDCN-registered doctors leading each of our services.</p>
     </div>
-
-    <div>
-      <ol class="space-y-4">
-        {steps.map((s, i) => (
-          <li data-step class="border-l-4 border-line py-10 pl-8">
-            <span class="font-display text-6xl font-bold text-accent-500">{i + 1}</span>
-            <h3 class="mt-3 text-3xl text-brand-900">{s.title}</h3>
-            <p class="mt-3 max-w-[46ch] text-lg leading-relaxed text-muted">{s.text}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="mt-10 flex flex-wrap items-center gap-6 border-t border-line pt-10">
-        <a href={u('/book?type=telemedicine')} class="btn-accent !px-8 !py-4 text-base"><Icon name="video" class="h-5 w-5" /> Book an online consultation</a>
-        <a href={u('/telemedicine')} class="font-bold text-brand-700 underline decoration-2 underline-offset-4 hover:text-brand-900">What can be treated online?</a>
-      </div>
-      <p class="mt-8 flex gap-3 text-[15px] text-muted">
-        <Icon name="siren" class="mt-0.5 h-5 w-5 shrink-0 text-emergency" />
-        <span>Online consultations aren’t for emergencies. If someone is seriously ill or injured, call <a href={`tel:${site.emergencyPhone}`} class="font-bold text-emergency">{site.emergencyDisplay}</a> or come straight in.</span>
-      </p>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {doctors.map((d) => (
+        <div class="reveal card overflow-hidden">
+          <div class="flex aspect-square items-center justify-center bg-gradient-to-br from-brand-50 to-brand-100">
+            <Icon name="user-round" class="h-24 w-24 text-brand-200" />
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="font-bold text-brand-900">{d.role}</h3>
+            <p class="mt-1 text-sm text-muted">{d.specialty}</p>
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 
-  <!-- ============ PATIENT STORIES (only when real reviews are added) ============ -->
+  <!-- ===== TESTIMONIALS (shown only when real reviews are added) ===== -->
   {testimonials.length > 0 && (
-    <section class="bg-paper">
+    <section class="bg-brand-50">
       <div class="container-x py-24">
-        <h2 class="section-title">What our patients say</h2>
-        <div class="mt-12 grid gap-10 md:grid-cols-3">
+        <div class="text-center"><span class="eyebrow justify-center">Patient stories</span><h2 class="section-title">What our patients say</h2></div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
           {testimonials.map((t) => (
-            <figure class="border-t-2 border-brand-600 pt-6">
-              <blockquote class="text-xl leading-relaxed text-brand-900">“{t.quote}”</blockquote>
-              <figcaption class="mt-5 font-bold text-muted">{t.name}{t.context && `, ${t.context}`}</figcaption>
+            <figure class="card p-7">
+              <div class="flex gap-1 text-amber-400">{[1,2,3,4,5].map(() => <Icon name="star" class="h-4 w-4 fill-current" />)}</div>
+              <blockquote class="mt-4 text-muted">“{t.quote}”</blockquote>
+              <figcaption class="mt-5 font-bold text-brand-900">{t.name}{t.context && <span class="block text-sm font-normal text-muted">{t.context}</span>}</figcaption>
             </figure>
           ))}
         </div>

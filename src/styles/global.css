@@ -5,23 +5,17 @@
 @import "@fontsource/barlow/700.css";
 @import "@fontsource/barlow/800.css";
 @import "@fontsource/barlow/900.css";
-@import "@fontsource/barlow-semi-condensed/600.css";
-@import "@fontsource/barlow-semi-condensed/700.css";
-@import "@fontsource/barlow-semi-condensed/800.css";
 
-/*
-  Design idea: hospital wayfinding signage.
-  DIN-style type (Barlow), square-cornered panels, colour used only for meaning:
-    red  = emergency      teal = online / telemedicine      blue = book / navigate
-*/
 @theme {
+  /* Barlow: free DIN-style typeface, closest open alternative to NIRSAL's DIN Pro */
   --font-sans: "Barlow", Helvetica, Arial, sans-serif;
-  --font-display: "Barlow Semi Condensed", "Barlow", Helvetica, Arial, sans-serif;
+  --font-display: "Barlow", Helvetica, Arial, sans-serif;
 
-  /* From the Medirest logo: cyan-blue #0b84b1 and navy #2e4372 */
-  --color-brand-50: #eef6f9;
-  --color-brand-100: #d7eaf2;
-  --color-brand-200: #a9d2e3;
+  /* Medirest brand palette — swap these once the hospital confirms its colours */
+  /* Taken from the Medirest logo: cyan-blue #0b84b1 and navy #2e4372 */
+  --color-brand-50: #ecf7fb;
+  --color-brand-100: #d2edf6;
+  --color-brand-200: #a3d9ec;
   --color-brand-500: #1a9bd1;
   --color-brand-600: #0b84b1;
   --color-brand-700: #0a6a90;
@@ -30,69 +24,48 @@
   --color-accent-400: #2cc9b5;
   --color-accent-500: #13b0a0;
   --color-accent-600: #0c8f83;
-  --color-ink: #1d2b4f;
-  --color-muted: #55657a;
-  --color-paper: #f4f7f8;   /* cool clinical white */
-  --color-line: #d8e1e6;
+  --color-ink: #0f1d2e;
+  --color-muted: #5b6b7e;
   --color-emergency: #d92d3a;
-
-  --radius-sign: 4px;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  html { scroll-behavior: smooth; }
   body { @apply font-sans text-[17px] font-medium text-ink bg-white antialiased; }
-  h1, h2, h3, h4 { @apply font-display; }
-  h1, h2 { font-weight: 800; letter-spacing: -0.01em; line-height: 0.98; }
-  h3, h4 { font-weight: 700; line-height: 1.15; }
-  ::selection { background: var(--color-brand-600); color: #fff; }
+  h1, h2 { @apply font-display font-black tracking-tight; }
+  h3, h4 { @apply font-display font-bold; }
   :focus-visible { outline: 3px solid var(--color-accent-500); outline-offset: 2px; }
 }
 
-@utility container-x { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10; }
-
-/* Buttons are sign panels: square-ish, solid, no glow */
-@utility btn { @apply inline-flex items-center justify-center gap-2.5 rounded-[var(--radius-sign)] px-6 py-3.5 text-[15px] font-bold transition-colors duration-200; }
-@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-800; }
-@utility btn-accent { @apply btn bg-accent-500 text-white hover:bg-accent-600; }
-@utility btn-ghost { @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-brand-900; }
-@utility btn-outline { @apply btn border-2 border-brand-600 text-brand-700 hover:bg-brand-600 hover:text-white; }
-
-/* Kept so older markup still renders; new sections don't use eyebrows */
-@utility eyebrow { @apply hidden; }
-@utility section-title { @apply text-4xl text-brand-900 sm:text-5xl; }
-@utility section-lead { @apply mt-5 max-w-[60ch] text-lg leading-relaxed text-muted; }
-@utility card { @apply rounded-[var(--radius-sign)] border border-line bg-white transition-colors; }
-@utility field { @apply w-full rounded-[var(--radius-sign)] border-2 border-line bg-white px-4 py-3 text-base text-ink placeholder:text-slate-400 focus:border-brand-600 focus:outline-none; }
-@utility label { @apply mb-1.5 block text-sm font-bold text-brand-900; }
+@utility container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition; }
+@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/20; }
+@utility btn-accent { @apply btn bg-accent-500 text-white hover:bg-accent-600 shadow-lg shadow-accent-500/20; }
+@utility btn-ghost { @apply btn border border-white/40 text-white hover:bg-white/10; }
+@utility btn-outline { @apply btn border border-brand-600 text-brand-600 hover:bg-brand-50; }
+@utility eyebrow { @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-600; &::before { content: ""; @apply h-0.5 w-6 rounded bg-accent-500; } }
+@utility section-title { @apply mt-3 text-3xl font-extrabold text-brand-900 sm:text-4xl; }
+@utility section-lead { @apply mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg; }
+@utility card { @apply rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/5; }
+@utility field { @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-brand-900; }
 
 /* ---------- Motion hooks (driven by src/scripts/motion.ts) ---------- */
-/* Masked headline lines */
-.line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
-.line-mask > span { display: block; will-change: transform; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.line-mask > span { display: block; }
 
-/* Older pages: no generic fade-up; content simply shows */
-.reveal { opacity: 1; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
-/* Starting states for the hero entrance (only when JS runs and motion is allowed) */
 @media (prefers-reduced-motion: no-preference) {
+  .js:not(.motion-off) .reveal { opacity: 0; transform: translateY(48px) scale(0.98); }
   .js:not(.motion-off) [data-hero-line] > span { transform: translateY(110%); }
-  .js:not(.motion-off) [data-hero-fade] { opacity: 0; }
-  .js:not(.motion-off) [data-signs] > * { transform: translateY(100%); }
+  .js:not(.motion-off) [data-hero-fade],
+  .js:not(.motion-off) [data-hero-photo],
+  .js:not(.motion-off) [data-chip],
+  .js:not(.motion-off) [data-signs] > * { opacity: 0; }
+  .js:not(.motion-off) [data-step] { opacity: .4; transition: opacity .5s ease; }
+  .js:not(.motion-off) [data-step].is-active { opacity: 1; }
 }
-
-/* Telemedicine steps: dim until scrolled to */
-[data-step] { transition: opacity .5s var(--ease-out-expo), border-color .5s; }
-@media (prefers-reduced-motion: no-preference) {
-  .js:not(.motion-off) [data-step] { opacity: .35; }
-  .js:not(.motion-off) [data-step].is-active { opacity: 1; border-color: var(--color-accent-500); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
-
-#site-header { transition: transform .45s var(--ease-out-expo), box-shadow .3s; }
-#site-header.is-scrolled { box-shadow: 0 1px 0 var(--color-line); }

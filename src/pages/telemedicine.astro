@@ -52,7 +52,7 @@ const faqs = [
       ].map(([icon, title, text], i) => (
         <div class="reveal card relative p-7">
           <span class="absolute right-6 top-6 font-display text-5xl font-extrabold text-brand-50">0{i + 1}</span>
-          <span class="flex h-14 w-14 items-center justify-center rounded-[var(--radius-sign)] bg-accent-500 text-white"><Icon name={icon} class="h-7 w-7" /></span>
+          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500 text-white"><Icon name={icon} class="h-7 w-7" /></span>
           <h3 class="mt-6 text-lg font-bold text-brand-900">{title}</h3>
           <p class="mt-2 text-sm text-muted">{text}</p>
         </div>
@@ -63,13 +63,13 @@ const faqs = [
   <!-- Suitable / not suitable -->
   <section class="bg-brand-50">
     <div class="container-x grid gap-8 py-24 lg:grid-cols-2">
-      <div class="reveal rounded-[var(--radius-sign)] bg-white p-9">
+      <div class="reveal rounded-3xl bg-white p-9 shadow-sm">
         <h2 class="flex items-center gap-3 text-2xl font-extrabold text-brand-900"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent-500/15 text-accent-600"><Icon name="check" class="h-5 w-5" /></span> Good for online care</h2>
         <ul class="mt-6 space-y-3">
           {suitable.map((s) => <li class="flex gap-3 text-muted"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-accent-500" />{s}</li>)}
         </ul>
       </div>
-      <div class="reveal rounded-[var(--radius-sign)] bg-white p-9 ring-2 ring-red-100">
+      <div class="reveal rounded-3xl bg-white p-9 shadow-sm ring-2 ring-red-100">
         <h2 class="flex items-center gap-3 text-2xl font-extrabold text-brand-900"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 text-emergency"><Icon name="siren" class="h-5 w-5" /></span> Come in or call instead</h2>
         <ul class="mt-6 space-y-3">
           {notSuitable.map((s) => <li class="flex gap-3 text-muted"><Icon name="x" class="mt-0.5 h-5 w-5 shrink-0 text-emergency" />{s}</li>)}
@@ -99,7 +99,7 @@ const faqs = [
       <div class="text-center"><span class="eyebrow justify-center">Questions</span><h2 class="section-title">Telemedicine FAQs</h2></div>
       <div class="mt-12 space-y-4">
         {faqs.map(([q, a]) => (
-          <details class="group rounded-[var(--radius-sign)] bg-white p-6">
+          <details class="group rounded-2xl bg-white p-6 shadow-sm open:shadow-md">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-brand-900">
               {q}<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition group-open:rotate-45">+</span>
             </summary>

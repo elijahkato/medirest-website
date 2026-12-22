@@ -29,32 +29,26 @@ if (reduce) {
     });
   });
 
-  // ---- Header: tucks away on scroll down, returns on scroll up ----
-  const header = document.getElementById('site-header');
-  if (header) {
-    let last = 0;
-    lenis.on('scroll', ({ scroll }: { scroll: number }) => {
-      const down = scroll > last && scroll > 160;
-      header.style.transform = down ? 'translateY(-100%)' : 'translateY(0)';
-      header.classList.toggle('is-scrolled', scroll > 10);
-      last = scroll;
-    });
-  }
-
   // ---- Hero: headline lines rise out of their masks, then the rest settles in ----
   const heroLines = gsap.utils.toArray<HTMLElement>('[data-hero-line] > span');
   if (heroLines.length) {
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.fromTo(heroLines, { yPercent: 110, y: 0 }, { yPercent: 0, y: 0, duration: 1.3, stagger: 0.12 })
       .fromTo('[data-hero-fade]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, '-=0.9')
-      .fromTo('[data-signs] > *', { yPercent: 100, y: 0 }, { yPercent: 0, y: 0, duration: 1, stagger: 0.08 }, '-=0.8');
+      .fromTo('[data-hero-photo]', { autoAlpha: 0, scale: 0.94, y: 0 }, { autoAlpha: 1, scale: 1, y: 0, duration: 1.4 }, 0.2)
+      .fromTo('[data-chip]', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.15 }, '-=0.9')
+      .fromTo('[data-signs] > *', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1 }, '-=1');
+    // floating chips keep a gentle drift so the hero never sits completely still
+    gsap.utils.toArray<HTMLElement>('[data-chip]').forEach((c, i) => {
+      gsap.to(c, { y: i % 2 ? 10 : -10, duration: 3 + i, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2 });
+    });
   }
 
   // ---- Hero photo: slow zoom-out on load, parallax drift on scroll ----
   document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((img) => {
     gsap.fromTo(img, { scale: 1.18 }, { scale: 1.05, duration: 2.4, ease: 'expo.out' });
     gsap.to(img, {
-      yPercent: 14, ease: 'none',
+      yPercent: 8, ease: 'none',
       scrollTrigger: { trigger: img.parentElement, start: 'top top', end: 'bottom top', scrub: true },
     });
   });
@@ -66,6 +60,42 @@ if (reduce) {
       yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1,
       scrollTrigger: { trigger: h, start: 'top 85%' },
     });
+  });
+
+  // ---- Existing section titles: wrap in a mask and rise into place ----
+  document.querySelectorAll<HTMLElement>('.section-title').forEach((h) => {
+    h.innerHTML = `<span class="line-mask"><span>${h.innerHTML}</span></span>`;
+    gsap.fromTo(h.querySelector('.line-mask > span'), { yPercent: 105 }, {
+      yPercent: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' },
+    });
+  });
+
+  // ---- Groups of cards rise in one after another ----
+  let queue: HTMLElement[] = [];
+  let queued = false;
+  const flush = () => {
+    gsap.to(queue, { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'expo.out', stagger: 0.09, overwrite: true });
+    queue = []; queued = false;
+  };
+  gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
+    ScrollTrigger.create({
+      trigger: el, start: 'top 92%', once: true,
+      onEnter: () => { queue.push(el); if (!queued) { queued = true; requestAnimationFrame(flush); } },
+    });
+  });
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+
+  // ---- Cards tilt very slightly toward the cursor ----
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+    const rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3' });
+    const ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3' });
+    gsap.set(card, { transformPerspective: 900 });
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      ry(((e.clientX - r.left) / r.width - 0.5) * 6);
+      rx(-((e.clientY - r.top) / r.height - 0.5) * 6);
+    });
+    card.addEventListener('pointerleave', () => { rx(0); ry(0); });
   });
 
   // ---- Photos: a vertical wipe, like a blind opening ----
